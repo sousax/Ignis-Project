@@ -1,0 +1,73 @@
+// Seam única: HTTP entra no app, Supabase REST sai. Roda depois de `next build` (ver `pnpm test`).
+import { test, before, after, beforeEach } from 'node:test'
+import assert from 'node:assert/strict'
+import { createServer } from 'node:http'
+import { spawn } from 'node:child_process'
+
+// Supabase falso: guarda cada requisição e responde com `status`.
+let recebidas = []
+let status = 201
+const supabase = createServer((req, res) => {
+  let corpo = ''
+  req.on('data', c => (corpo += c))
+  req.on('end', () => {
+    recebidas.push({ url: new URL(req.url, 'http://x'), headers: req.headers, corpo })
+    res.writeHead(status).end()
+  })
+})
+
+let app, base
+before(async () => {
+  await new Promise(r => supabase.listen(0, '127.0.0.1', r))
+  const porta = await new Promise(r => { const s = createServer().listen(0, () => { const p = s.address().port; s.close(() => r(p)) }) })
+  base = `http://127.0.0.1:${porta}`
+  app = spawn('node_modules/.bin/next', ['start', '-p', porta, '-H', '127.0.0.1'], {
+    env: { ...process.env, SUPABASE_URL: `http://127.0.0.1:${supabase.address().port}`, SUPABASE_SERVICE_ROLE_KEY: 'chave-falsa' },
+    stdio: ['ignore', 'ignore', 'inherit'],
+  })
+  for (let i = 0; ; i++) {
+    try { if ((await fetch(base)).ok) break } catch {}
+    if (i > 100) throw new Error('app não subiu')
+    await new Promise(r => setTimeout(r, 200))
+  }
+})
+after(() => { app?.kill(); supabase.close() })
+beforeEach(() => { recebidas = []; status = 201 })
+
+// Envia o form da lista de espera como um navegador sem JS: lê os campos ocultos do HTML da home.
+async function entrarNaLista(email) {
+  const html = await (await fetch(base)).text()
+  const form = html.match(/<form[^>]*>([\s\S]*?)<\/form>/)[1]
+  const dados = new FormData()
+  for (const [, nome, valor] of form.matchAll(/<input type="hidden" name="([^"]+)"(?: value="([^"]*)")?/g)) dados.append(nome, valor ?? '')
+  dados.append('email', email)
+  return fetch(base, { method: 'POST', headers: { origin: base }, body: dados, redirect: 'manual' })
+}
+
+test('lista de espera grava o e-mail normalizado e confirma', async () => {
+  const r = await entrarNaLista('  Teste@Ignis.TEST ')
+  assert.equal(recebidas.length, 1)
+  const [req] = recebidas
+  assert.equal(req.url.pathname, '/rest/v1/ignis_waitlist')
+  assert.equal(req.url.searchParams.get('on_conflict'), 'email')
+  assert.match(req.headers.prefer, /resolution=ignore-duplicates/)
+  assert.deepEqual(JSON.parse(req.corpo), { email: 'teste@ignis.test' })
+  const destino = new URL(r.headers.get('location'), base)
+  assert.equal(destino.searchParams.get('ok'), '1')
+  assert.match(await (await fetch(destino)).text(), /Você está na lista\./)
+})
+
+test('lista de espera ignora e-mail inválido', async () => {
+  const r = await entrarNaLista('nao-e-email')
+  assert.equal(recebidas.length, 0)
+  assert.doesNotMatch(await r.text(), /Você está na lista\./)
+  assert.equal(r.headers.get('location'), null)
+})
+
+test('lista de espera não confirma se o Supabase falha', async () => {
+  status = 500
+  const r = await entrarNaLista('teste@ignis.test')
+  assert.equal(recebidas.length, 1)
+  assert.equal(r.headers.get('location'), null)
+  assert.doesNotMatch(await r.text(), /Você está na lista\./)
+})
