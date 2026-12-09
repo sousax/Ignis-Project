@@ -142,7 +142,8 @@ test('página da peça mostra os textos finais', async () => {
   const html = await (await fetch(base + peca)).text()
   assert.match(html, /quero essa/)
   // texto visível: sem tags nem os <!-- --> que o React põe entre interpolações
-  assert.match(html, /<p class="preco">R\$ 149<\/p>/)
+  assert.match(html, /<p class="preco">R\$\s149,00<\/p>/)
+  assert.match(html, /ou 3x de R\$\s49,67 sem juros/)
   assert.match(html, /Ainda não está à venda\. Nada é cobrado/)
   assert.match(html, /<p>Oversized, algodão, chamas tribais em preto sobre cinza lavado\. Uma peça, um colorway\.<\/p>/)
   assert.doesNotMatch(html, /fictício/i)

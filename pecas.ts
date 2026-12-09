@@ -19,6 +19,7 @@ export const pecas: Peca[] = [
       'Oversized, algodão, chamas tribais em preto sobre cinza lavado. Uma peça, um colorway.',
     tamanhos: ['P', 'M', 'G', 'GG'],
     fotos: [
+      { src: '/pecas/camiseta-ignis-flame/capa.webp', alt: 'Dois modelos com a camiseta cinza de chamas pretas, de frente e de costas' },
       { src: '/pecas/camiseta-ignis-flame/1-frente.jpg', alt: 'Camiseta cinza com chamas tribais pretas, frente' },
       { src: '/pecas/camiseta-ignis-flame/2-costas.jpg', alt: 'Costas da camiseta, chamas no ombro e na barra' },
       { src: '/pecas/camiseta-ignis-flame/3-logo.jpg', alt: 'Detalhe da logo Ignis no peito' },
@@ -27,4 +28,9 @@ export const pecas: Peca[] = [
   },
 ]
 
-export const preco = (p: Peca) => `R$ ${p.preco}`
+const real = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+export const preco = (p: Peca) => real(p.preco)
+export const parcelas = (p: Peca) => `ou 3x de ${real(p.preco / 3)} sem juros`
+
+// Quando o drop abre: alimenta as contagens regressivas.
+export const abreEm = '2026-12-19T20:00:00-03:00'

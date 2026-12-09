@@ -1,42 +1,48 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Anton, Archivo } from 'next/font/google'
-import localFont from 'next/font/local'
+import { Big_Shoulders, Instrument_Sans, JetBrains_Mono } from 'next/font/google'
 import { pecas } from '@/pecas'
+import { Faixa } from './faixa'
 import './globals.css'
 
-// Títulos: DejaVu Sans Condensed Bold (licença livre), recortada para latim.
-const display = localFont({ src: './fonts/dejavu-condensed-bold.woff2', weight: '700', variable: '--f-display' })
-const texto = Archivo({ subsets: ['latin'], variable: '--f-texto' })
-const marca = Anton({ subsets: ['latin'], weight: '400', variable: '--f-marca' })
+// Big Shoulders com opsz: em tamanho grande vira a versão Display do design.
+const display = Big_Shoulders({ subsets: ['latin'], axes: ['opsz'], variable: '--f-display' })
+const texto = Instrument_Sans({ subsets: ['latin'], variable: '--f-texto' })
+const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--f-mono' })
 
 export const metadata: Metadata = {
   title: 'Ignis',
   description: 'Roupa feita de fogo lento. Poucas peças, um colorway cada.',
 }
 
-const Marca = () => (
-  <Link className="brand" href="/" aria-label="Ignis, início">
-    <img src="/ignis-logo.svg" alt="" width="25" height="37" /> IGNIS
-  </Link>
-)
+const avisos = (drop: string) => [drop.toUpperCase(), 'AINDA NÃO ESTÁ À VENDA', 'ENTRE NA LISTA DE ESPERA']
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const p = pecas[0]
   return (
-    <html lang="pt-BR" className={`${display.variable} ${marca.variable} ${texto.variable}`}>
+    <html lang="pt-BR" className={`${display.variable} ${texto.variable} ${mono.variable}`}>
       <body>
-        <div className="topline"><span>{p.drop.toUpperCase()}</span><i /><span>AINDA NÃO ESTÁ À VENDA</span></div>
+        <Faixa itens={avisos(p.drop)} />
         <header className="site-header">
-          <Marca />
           <nav aria-label="Navegação principal">
             <Link href={`/pecas/${p.slug}`}>Drop 01</Link>
+          </nav>
+          <Link className="brand" href="/" aria-label="Ignis, início">IGNIS</Link>
+          <nav aria-label="Lista de espera">
             <Link href="/#lista">Lista de espera</Link>
           </nav>
         </header>
         {children}
         <footer className="site-footer">
-          <div><Marca /><p>Streetwear · {p.drop}</p></div>
+          <div className="rodape-colunas">
+            <p>Streetwear · {p.drop}</p>
+            <div>
+              <span className="mono">LOJA</span>
+              <Link href={`/pecas/${p.slug}`}>Drop 01</Link>
+              <Link href="/#lista">Lista de espera</Link>
+            </div>
+          </div>
+          <div className="rodape-marca" aria-hidden>IGNIS</div>
         </footer>
       </body>
     </html>

@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
-import { pecas, preco } from '@/pecas'
+import { abreEm, parcelas, pecas, preco } from '@/pecas'
 import { email, gravar } from '@/db'
+import { ContagemCurta } from '../../contagem'
 
 async function queroEssa(slug: string, form: FormData) {
   'use server'
@@ -42,25 +44,43 @@ export default async function PaginaDaPeca(props: Props) {
         {p.fotos.map(f => <img key={f.src} src={f.src} alt={f.alt} />)}
       </div>
       <form className="info" id="quero" action={queroEssa.bind(null, p.slug)}>
-        <h1>{p.nome}</h1>
-        <p className="drop">{p.drop}</p>
-        <p className="preco">{preco(p)}</p>
-        <p>{p.descricao}</p>
+        <nav className="mono trilha" aria-label="Você está em"><Link href="/">INÍCIO</Link> / {p.drop.split(' — ')[0].toUpperCase()} / {p.nome.toUpperCase()}</nav>
+        <div className="cabeca">
+          <span className="tag">AINDA NÃO ESTÁ À VENDA</span>
+          <h1>{p.nome}</h1>
+          <div className="precos"><p className="preco">{preco(p)}</p><span>{parcelas(p)}</span></div>
+        </div>
+        <div className="bloco">
+          <span className="mono">COLORWAY — {p.drop.split(' — ')[1].toUpperCase()}</span>
+          <span className="amostra" />
+        </div>
         {ok ? <div role="status" className="feito">
           <p>Anotado. A gente avisa quando sair.</p>
           {tam && p.tamanhos.includes(tam) && <p>Tamanho {tam}.</p>}
         </div> : <>
           <fieldset className="sizes">
-            <legend>Tamanho</legend>
+            <legend className="mono">TAMANHO</legend>
             {p.tamanhos.map(t => (
               <label key={t}><input type="radio" name="tamanho" value={t} required />{t}</label>
             ))}
           </fieldset>
-          <input name="email" type="email" required placeholder="seu e-mail" aria-label="seu e-mail" />
-          {erro && erros[erro] && <p role="alert" className="erro">{erros[erro]}</p>}
-          <button className="button primary">quero essa</button>
-          <p className="nota">Ainda não está à venda. Nada é cobrado: a gente só avisa quando sair.</p>
+          <div className="bloco">
+            <input name="email" type="email" required placeholder="seu e-mail" aria-label="seu e-mail" />
+            {erro && erros[erro] && <p role="alert" className="erro">{erros[erro]}</p>}
+            <button className="cta">quero essa</button>
+            <div className="mono abre"><span>ABRE EM</span><ContagemCurta alvo={abreEm} /></div>
+          </div>
         </>}
+        <div className="acordeao">
+          <details name="info" open>
+            <summary>Descrição</summary>
+            <p>{p.descricao}</p>
+          </details>
+          <details name="info">
+            <summary>Como funciona</summary>
+            <p>Ainda não está à venda. Nada é cobrado: a gente só avisa quando sair. Mandar de novo troca o tamanho.</p>
+          </details>
+        </div>
       </form>
     </main>
   )
