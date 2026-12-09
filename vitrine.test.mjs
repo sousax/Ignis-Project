@@ -134,7 +134,7 @@ test('home mostra os textos finais', async () => {
   assert.match(html, /Roupa feita de fogo lento\. Poucas peças, um colorway cada\./)
   assert.match(html, /<meta name="description" content="Roupa feita de fogo lento\. Poucas peças, um colorway cada\."/)
   assert.match(html, /Lista de espera/)
-  assert.match(html, /ver a peça →/)
+  assert.match(html, /ver peças →/)
   assert.match(html, /<button[^>]*>me avisa<\/button>/)
 })
 

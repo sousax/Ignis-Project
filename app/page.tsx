@@ -13,73 +13,75 @@ async function entrarNaLista(form: FormData) {
   redirect('/?ok=1#lista')
 }
 
+// Vagas da grade até as próximas peças existirem.
+const embreve = ['PEÇA 02', 'PEÇA 03', 'PEÇA 04']
+
 export default async function Home({ searchParams }: { searchParams: Promise<{ ok?: string; erro?: string }> }) {
   const { ok, erro } = await searchParams
   const p = pecas[0]
   const [capa, frente, costas, logo, chama] = p.fotos
-  const slides = [[capa, 'DROP 01'], [frente, 'FRENTE'], [costas, 'COSTAS']] as const
   return (
     <main>
       <section className="hero">
-        {slides.map(([f], i) => <img key={f.src} className="slide" style={{ '--i': i } as React.CSSProperties} src={f.src} alt={i ? '' : f.alt} />)}
-        <div className="hero-content">
-          <div>
-            <span className="mono status"><i />{p.drop.toUpperCase()}</span>
-            <h1>Roupa feita<br /> de fogo lento.</h1>
+        <div className="hero-texto">
+          <span className="mono">{p.drop.toUpperCase()}</span>
+          <h1>Vista<br /> o fogo.</h1>
+          <div className="hero-pe">
+            <p>Poucas peças, um colorway cada.</p>
             <div className="acoes">
-              <Link className="button claro" href={`/pecas/${p.slug}`}>ver a peça →</Link>
+              <Link className="button escuro" href="#pecas">ver peças →</Link>
               <Link className="button vazado" href="#lista">Lista de espera</Link>
             </div>
           </div>
-          <ol className="progresso" aria-hidden>
-            {slides.map(([f, l], i) => <li key={f.src} style={{ '--i': i } as React.CSSProperties}><b /><span>0{i + 1} {l}</span></li>)}
-          </ol>
         </div>
+        <img src={capa.src} alt={capa.alt} />
       </section>
 
-      <section className="drop">
-        <div className="drop-titulo">
-          <div>
-            <span className="mono">O DROP</span>
-            <h2>{p.drop}</h2>
-          </div>
-          <p>Poucas peças, um colorway cada.</p>
-        </div>
-        <div className="drop-grade">
+      <section id="pecas">
+        <div className="secao-titulo"><h2>Peças</h2></div>
+        <div className="grade">
           <Link className="card" href={`/pecas/${p.slug}`}>
             <div className="card-foto">
               <img src={costas.src} alt="" />
               <img src={frente.src} alt={frente.alt} />
-              <span className="tag">LISTA DE ESPERA</span>
+              <span className="tag">DROP 01</span>
             </div>
             <div className="card-meta">
-              <div><h3>{p.nome}</h3><span className="colorway"><i />Cinza/Preto</span></div>
-              <div><b>{preco(p)}</b><span>{parcelas(p)}</span></div>
+              <h3>{p.nome}</h3>
+              <span><b>{preco(p)}</b> · {parcelas(p)}</span>
             </div>
           </Link>
-          <figure><img src={costas.src} alt={costas.alt} /><figcaption className="mono">COSTAS — CHAMAS NO OMBRO E NA BARRA</figcaption></figure>
-          <figure><img src={logo.src} alt={logo.alt} /><figcaption className="mono">DETALHE — LOGO</figcaption></figure>
+          {embreve.map(n => (
+            <div className="card vaga" key={n}>
+              <div className="card-foto mono">{n}</div>
+              <div className="card-meta"><h3>Em breve</h3><span>—</span></div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="manifesto" id="manifesto">
+        <span className="mono">MANIFESTO</span>
+        <p>Roupa feita de fogo lento. Poucas peças, <em>um colorway cada.</em></p>
+      </section>
+
+      <section id="lookbook">
+        <div className="secao-titulo"><h2>Lookbook</h2></div>
+        <div className="lookbook">
+          {[chama, logo, costas, capa].map(f => <img key={f.src} src={f.src} alt={f.alt} />)}
         </div>
       </section>
 
       <section className="lista" id="lista">
-        <div className="lista-foto"><img src={chama.src} alt="" /></div>
-        <div className="lista-copy">
-          <div>
-            <span className="mono">ABRE EM</span>
-            <Contagem alvo={abreEm} />
-          </div>
-          <div>
-            <h2>Lista de espera.</h2>
-            {ok ? <p role="status" className="confirmado"><i />Você está na lista. A gente avisa quando abrir.</p> : (
-              <form className="linha" action={entrarNaLista}>
-                <input name="email" type="email" required placeholder="seu e-mail" aria-label="seu e-mail" />
-                <button>me avisa</button>
-                {erro && <p role="alert" className="erro">Esse e-mail não parece certo. Confere e manda de novo.</p>}
-              </form>
-            )}
-          </div>
-        </div>
+        <h2>Lista de espera.</h2>
+        <Contagem alvo={abreEm} />
+        {ok ? <p role="status" className="confirmado"><i />Você está na lista. A gente avisa quando abrir.</p> : (
+          <form className="linha" action={entrarNaLista}>
+            <input name="email" type="email" required placeholder="seu e-mail" aria-label="seu e-mail" />
+            <button>me avisa</button>
+            {erro && <p role="alert" className="erro">Esse e-mail não parece certo. Confere e manda de novo.</p>}
+          </form>
+        )}
       </section>
     </main>
   )
