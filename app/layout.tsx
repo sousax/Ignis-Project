@@ -1,12 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Anton } from 'next/font/google'
+import { Anton, Archivo } from 'next/font/google'
 import localFont from 'next/font/local'
 import { pecas } from '@/pecas'
 import './globals.css'
 
 // Títulos: DejaVu Sans Condensed Bold (licença livre), recortada para latim.
 const display = localFont({ src: './fonts/dejavu-condensed-bold.woff2', weight: '700', variable: '--f-display' })
+const texto = Archivo({ subsets: ['latin'], variable: '--f-texto' })
 const marca = Anton({ subsets: ['latin'], weight: '400', variable: '--f-marca' })
 
 export const metadata: Metadata = {
@@ -23,9 +24,9 @@ const Marca = () => (
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const p = pecas[0]
   return (
-    <html lang="pt-BR" className={`${display.variable} ${marca.variable}`}>
+    <html lang="pt-BR" className={`${display.variable} ${marca.variable} ${texto.variable}`}>
       <body>
-        <div className="topline">IGNIS STREETWEAR <span /> {p.drop.toUpperCase()}</div>
+        <div className="topline"><span>{p.drop.toUpperCase()}</span><i /><span>AINDA NÃO ESTÁ À VENDA</span></div>
         <header className="site-header">
           <Marca />
           <nav aria-label="Navegação principal">
@@ -40,7 +41,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href={`/pecas/${p.slug}`}>Drop 01</Link>
             <Link href="/#lista">Lista de espera</Link>
           </nav>
-          <p className="preview-note">Ainda não está à venda.</p>
         </footer>
       </body>
     </html>

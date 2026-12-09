@@ -38,7 +38,6 @@ export default async function PaginaDaPeca(props: Props) {
         {p.fotos.map(f => <img key={f.src} src={f.src} alt={f.alt} />)}
       </div>
       <form className="info" action={queroEssa.bind(null, p.slug)}>
-        <p className="eyebrow"><b /> {p.drop.toUpperCase()}</p>
         <h1>{p.nome}</h1>
         <div className="preco">{p.drop} · {preco(p)} · ainda não está à venda</div>
         <p>{p.descricao}</p>
