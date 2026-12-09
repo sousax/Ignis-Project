@@ -12,7 +12,7 @@ const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variab
 
 export const metadata: Metadata = {
   title: 'Ignis',
-  description: 'Feita de brasa. Poucas peças, nenhuma repetida.',
+  description: 'Quem veste, acende.',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

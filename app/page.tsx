@@ -62,7 +62,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ o
 
       <section className="manifesto" id="manifesto">
         <span className="mono">MANIFESTO</span>
-        <p>Feita de brasa. Poucas peças, <em>nenhuma repetida.</em></p>
+        <p>Quem veste, <em>acende.</em></p>
       </section>
 
       <section id="lookbook">

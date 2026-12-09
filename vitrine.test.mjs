@@ -131,8 +131,8 @@ for (const [caso, campos, erro, mensagem] of [
 
 test('home mostra os textos finais', async () => {
   const html = await (await fetch(base)).text()
-  assert.match(html, /Feita de brasa\. Poucas peças, nenhuma repetida\./)
-  assert.match(html, /<meta name="description" content="Feita de brasa\. Poucas peças, nenhuma repetida\."/)
+  assert.match(html, /Quem veste, <em>acende\.<\/em>/)
+  assert.match(html, /<meta name="description" content="Quem veste, acende\."/)
   assert.match(html, /Lista de espera/)
   assert.match(html, /ver peças →/)
   assert.match(html, /<button[^>]*>me avisa<\/button>/)
