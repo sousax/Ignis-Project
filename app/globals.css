@@ -59,7 +59,7 @@ h1, h2, .brand, .contagem b { font-family: var(--display); font-weight: 900; tex
 .card-foto { position: relative; aspect-ratio: 3/4; overflow: hidden; background: var(--foto) }
 .card-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .5s }
 .card:hover .card-foto img + img { opacity: 0 }
-.vaga .card-foto { display: grid; place-items: center; font-size: 11px; letter-spacing: .1em; background: repeating-linear-gradient(135deg, #DCD9D3 0 10px, #E4E1DB 10px 20px) }
+.vaga .card-foto { background: repeating-linear-gradient(135deg, #DCD9D3 0 10px, #E4E1DB 10px 20px) }
 .card-meta { display: flex; flex-direction: column; gap: 4px; font-size: 13px }
 .card-meta span { color: var(--texto-2) }
 .card-meta b { color: var(--carvao) }

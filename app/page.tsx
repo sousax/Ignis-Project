@@ -14,7 +14,7 @@ async function entrarNaLista(form: FormData) {
 }
 
 // Vagas da grade até as próximas peças existirem.
-const embreve = ['PEÇA 02', 'PEÇA 03', 'PEÇA 04']
+const embreve = [2, 3, 4]
 
 export default async function Home({ searchParams }: { searchParams: Promise<{ ok?: string; erro?: string }> }) {
   const { ok, erro } = await searchParams
@@ -53,7 +53,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ o
           </Link>
           {embreve.map(n => (
             <div className="card vaga" key={n}>
-              <div className="card-foto mono">{n}</div>
+              <div className="card-foto" />
               <div className="card-meta"><h3>Em breve</h3><span>—</span></div>
             </div>
           ))}
@@ -62,7 +62,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ o
 
       <section className="manifesto" id="manifesto">
         <span className="mono">MANIFESTO</span>
-        <p>Roupa feita de fogo lento. Poucas peças, <em>um colorway cada.</em></p>
+        <p>Feita de brasa. Poucas peças, <em>um colorway cada.</em></p>
       </section>
 
       <section id="lookbook">
