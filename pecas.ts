@@ -16,7 +16,7 @@ export const pecas: Peca[] = [
     drop: 'Drop 01 — Cinza/Preto',
     preco: 149,
     descricao:
-      'Oversized, algodão, chamas tribais em preto sobre cinza lavado. Uma peça, um colorway. Se você quer, diz qual tamanho e a gente avisa quando sair.',
+      'Oversized, algodão, chamas tribais em preto sobre cinza lavado. Uma peça, um colorway.',
     tamanhos: ['P', 'M', 'G', 'GG'],
     fotos: [
       { src: '/pecas/camiseta-ignis-flame/1-frente.jpg', alt: 'Camiseta cinza com chamas tribais pretas, frente' },
