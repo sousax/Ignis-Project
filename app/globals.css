@@ -7,6 +7,7 @@
 *, *::before, *::after { box-sizing: border-box }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 var(--f-texto), Arial, sans-serif }
 ::selection { background: var(--ink); color: var(--paper) }
+:root { accent-color: var(--ink); caret-color: currentColor }
 button, input { font: inherit; color: inherit }
 button { cursor: pointer }
 a { color: inherit; text-decoration: none }
@@ -60,23 +61,27 @@ h1, h2, h3, p, fieldset { margin: 0 }
 .site-footer { background: #0b0b0b; color: var(--paper); padding: 33px var(--gutter); display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center }
 .site-footer .brand img { filter: invert(1) }
 .site-footer p { font-size: .84rem; color: #bbb; margin-top: 8px }
-.site-footer nav { display: flex; gap: 23px; font-size: .87rem }
 
 .peca { display: grid; grid-template-columns: 1.3fr 1fr; gap: 23px; padding: 40px var(--gutter) 80px }
 .galeria { display: grid; gap: 8px }
-.galeria img { width: 100%; background: #f2f2f2 }
+.galeria img { width: 100%; aspect-ratio: 751/636; object-fit: cover; background: #f2f2f2 }
 .info { position: sticky; top: 24px; align-self: start }
 .info h1 { font-size: clamp(2.4rem, 4vw, 3.6rem); margin-bottom: 12px }
-.info .preco { font-size: .9rem; font-weight: 700 }
+.info .drop { font-size: .9rem; color: var(--muted) }
+.info .preco { font: 700 1.9rem/1 var(--display); margin-top: 18px }
 .info > p { margin: 14px 0 }
 .sizes { display: flex; gap: 6px; flex-wrap: wrap; border: 0; padding: 0; margin: 17px 0 15px }
 .sizes legend { padding: 0; margin-bottom: 6px; font-size: .9rem; font-weight: 700 }
-.sizes label { min-width: 42px; min-height: 40px; display: grid; place-items: center; padding: 8px 13px; border: 1px solid #bbb; font-size: .83rem; font-weight: 700; cursor: pointer }
+.sizes label { min-width: 48px; min-height: 44px; display: grid; place-items: center; padding: 8px 13px; border: 1px solid #bbb; font-size: .83rem; font-weight: 700; cursor: pointer }
 .sizes label:has(:checked) { background: var(--ink); color: var(--paper); border-color: var(--ink) }
 .sizes label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px }
 .sizes input { position: absolute; opacity: 0; pointer-events: none }
 .info > input { width: 100%; background: #fff; border: 1px solid #999; padding: 10px; margin-bottom: 8px }
 .info .button { width: 100% }
+.info .nota { font-size: .85rem; color: var(--muted); margin-top: 12px }
+.erro { flex-basis: 100%; font-size: .9rem; font-weight: 600; margin: 0 0 8px }
+.fit .erro { color: #fff; margin: 4px 0 0 }
+.feito { border-top: 1px solid var(--ink); padding-top: 14px; font-weight: 600 }
 
 @media (max-width: 700px) {
   .topline span:first-child, .topline i { display: none }

@@ -37,10 +37,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <footer className="site-footer">
           <div><Marca /><p>Streetwear · {p.drop}</p></div>
-          <nav aria-label="Rodapé">
-            <Link href={`/pecas/${p.slug}`}>Drop 01</Link>
-            <Link href="/#lista">Lista de espera</Link>
-          </nav>
         </footer>
       </body>
     </html>

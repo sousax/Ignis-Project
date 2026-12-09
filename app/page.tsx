@@ -6,13 +6,14 @@ import { email, gravar } from '@/db'
 async function entrarNaLista(form: FormData) {
   'use server'
   const e = email(form.get('email'))
-  if (!e) return
+  // sem JS no cliente: o erro volta pela URL
+  if (!e) redirect('/?erro=email#lista')
   await gravar('ignis_waitlist', { email: e }, 'email', 'ignore')
   redirect('/?ok=1#lista')
 }
 
-export default async function Home({ searchParams }: { searchParams: Promise<{ ok?: string }> }) {
-  const { ok } = await searchParams
+export default async function Home({ searchParams }: { searchParams: Promise<{ ok?: string; erro?: string }> }) {
+  const { ok, erro } = await searchParams
   const p = pecas[0]
   return (
     <main>
@@ -41,6 +42,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ o
             <form className="linha" action={entrarNaLista}>
               <input name="email" type="email" required placeholder="seu e-mail" aria-label="seu e-mail" />
               <button className="button primary">me avisa</button>
+              {erro && <p role="alert" className="erro">Esse e-mail não parece certo. Confere e manda de novo.</p>}
             </form>
           )}
         </div>

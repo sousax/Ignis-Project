@@ -8,13 +8,16 @@ async function queroEssa(slug: string, form: FormData) {
   const p = pecas.find(p => p.slug === slug)
   const e = email(form.get('email'))
   const tamanho = String(form.get('tamanho'))
-  if (!p || !e || !p.tamanhos.includes(tamanho)) return
+  if (!p) return
+  // sem JS no cliente: o erro volta pela URL e o e-mail digitado se perde
+  const erro = !e ? 'email' : !p.tamanhos.includes(tamanho) ? 'tamanho' : null
+  if (erro) redirect(`/pecas/${slug}?erro=${erro}#quero`)
   // um interesse por e-mail e peça: repetir troca o tamanho
   await gravar('ignis_interests', { email: e, piece_slug: slug, size: tamanho }, 'email,piece_slug', 'merge')
-  redirect(`/pecas/${slug}?ok=1`)
+  redirect(`/pecas/${slug}?ok=1&tam=${tamanho}#quero`)
 }
 
-type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ ok?: string }> }
+type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ ok?: string; tam?: string; erro?: string }> }
 
 const achar = async ({ params }: Props) => {
   const { slug } = await params
@@ -31,25 +34,32 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
 export default async function PaginaDaPeca(props: Props) {
   const p = await achar(props)
-  const { ok } = await props.searchParams
+  const { ok, tam, erro } = await props.searchParams
+  const erros: Record<string, string> = { email: 'Esse e-mail não parece certo. Confere e manda de novo.', tamanho: 'Escolhe um tamanho.' }
   return (
     <main className="peca">
       <div className="galeria">
         {p.fotos.map(f => <img key={f.src} src={f.src} alt={f.alt} />)}
       </div>
-      <form className="info" action={queroEssa.bind(null, p.slug)}>
+      <form className="info" id="quero" action={queroEssa.bind(null, p.slug)}>
         <h1>{p.nome}</h1>
-        <div className="preco">{p.drop} · {preco(p)} · ainda não está à venda</div>
+        <p className="drop">{p.drop}</p>
+        <p className="preco">{preco(p)}</p>
         <p>{p.descricao}</p>
-        <fieldset className="sizes">
-          <legend>Tamanho</legend>
-          {p.tamanhos.map(t => (
-            <label key={t}><input type="radio" name="tamanho" value={t} required />{t}</label>
-          ))}
-        </fieldset>
-        {ok ? <p role="status">Anotado. A gente avisa quando sair.</p> : <>
+        {ok ? <div role="status" className="feito">
+          <p>Anotado. A gente avisa quando sair.</p>
+          {tam && p.tamanhos.includes(tam) && <p>Tamanho {tam}.</p>}
+        </div> : <>
+          <fieldset className="sizes">
+            <legend>Tamanho</legend>
+            {p.tamanhos.map(t => (
+              <label key={t}><input type="radio" name="tamanho" value={t} required />{t}</label>
+            ))}
+          </fieldset>
           <input name="email" type="email" required placeholder="seu e-mail" aria-label="seu e-mail" />
+          {erro && erros[erro] && <p role="alert" className="erro">{erros[erro]}</p>}
           <button className="button primary">quero essa</button>
+          <p className="nota">Ainda não está à venda. Nada é cobrado: a gente só avisa quando sair.</p>
         </>}
       </form>
     </main>

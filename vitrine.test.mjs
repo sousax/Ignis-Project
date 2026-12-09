@@ -61,11 +61,14 @@ test('lista de espera grava o e-mail normalizado e confirma', async () => {
   assert.match(await (await fetch(destino)).text(), /Você está na lista\./)
 })
 
-test('lista de espera ignora e-mail inválido', async () => {
+test('lista de espera recusa e-mail inválido com mensagem', async () => {
   const r = await entrarNaLista('nao-e-email')
   assert.equal(recebidas.length, 0)
-  assert.doesNotMatch(await r.text(), /Você está na lista\./)
-  assert.equal(r.headers.get('location'), null)
+  const destino = new URL(r.headers.get('location'), base)
+  assert.equal(destino.searchParams.get('erro'), 'email')
+  const html = await (await fetch(destino)).text()
+  assert.match(html, /Esse e-mail não parece certo/)
+  assert.doesNotMatch(html, /Você está na lista\./)
 })
 
 test('lista de espera não confirma se o Supabase falha', async () => {
@@ -89,7 +92,9 @@ test('quero essa grava e-mail normalizado, peça e tamanho com merge e confirma'
   assert.deepEqual(JSON.parse(req.corpo), { email: 'teste@ignis.test', piece_slug: 'camiseta-ignis-flame', size: 'GG' })
   const destino = new URL(r.headers.get('location'), base)
   assert.equal(destino.pathname, peca)
-  assert.match(await (await fetch(destino)).text(), /Anotado\. A gente avisa quando sair\./)
+  const html = await (await fetch(destino)).text()
+  assert.match(html, /Anotado\. A gente avisa quando sair\./)
+  assert.match(html.replace(/<[^>]*>/g, ''), /Tamanho GG\./)
 })
 
 test('quero essa repetido com outro tamanho grava o novo tamanho com merge', async () => {
@@ -110,15 +115,18 @@ test('quero essa não confirma se o Supabase falha', async () => {
   assert.doesNotMatch(await r.text(), /Anotado\./)
 })
 
-for (const [caso, campos] of [
-  ['tamanho fora da peça', { tamanho: 'XG', email: 'teste@ignis.test' }],
-  ['e-mail inválido', { tamanho: 'M', email: 'nao-e-email' }],
-  ['sem tamanho', { email: 'teste@ignis.test' }],
-]) test(`quero essa ignora ${caso}`, async () => {
+for (const [caso, campos, erro, mensagem] of [
+  ['tamanho fora da peça', { tamanho: 'XG', email: 'teste@ignis.test' }, 'tamanho', /Escolhe um tamanho\./],
+  ['e-mail inválido', { tamanho: 'M', email: 'nao-e-email' }, 'email', /Esse e-mail não parece certo/],
+  ['sem tamanho', { email: 'teste@ignis.test' }, 'tamanho', /Escolhe um tamanho\./],
+]) test(`quero essa recusa ${caso} com mensagem`, async () => {
   const r = await queroEssa(campos)
   assert.equal(recebidas.length, 0)
-  assert.equal(r.headers.get('location'), null)
-  assert.doesNotMatch(await r.text(), /Anotado\./)
+  const destino = new URL(r.headers.get('location'), base)
+  assert.equal(destino.searchParams.get('erro'), erro)
+  const html = await (await fetch(destino)).text()
+  assert.match(html, mensagem)
+  assert.doesNotMatch(html, /Anotado\./)
 })
 
 test('home mostra os textos finais', async () => {
@@ -134,7 +142,8 @@ test('página da peça mostra os textos finais', async () => {
   const html = await (await fetch(base + peca)).text()
   assert.match(html, /quero essa/)
   // texto visível: sem tags nem os <!-- --> que o React põe entre interpolações
-  assert.match(html.replace(/<[^>]*>/g, ''), /Drop 01 — Cinza\/Preto · R\$ 149 · ainda não está à venda/)
+  assert.match(html, /<p class="preco">R\$ 149<\/p>/)
+  assert.match(html, /Ainda não está à venda\. Nada é cobrado/)
   assert.match(html, /<p>Oversized, algodão, chamas tribais em preto sobre cinza lavado\. Uma peça, um colorway\.<\/p>/)
   assert.doesNotMatch(html, /fictício/i)
 })
