@@ -110,7 +110,7 @@ h1, h2, .brand, .rodape-marca, .contagem b { font-family: var(--display); font-w
 .rodape-colunas p { color: var(--claro-2) }
 .rodape-colunas div { display: flex; flex-direction: column; gap: 10px }
 .rodape-colunas .mono { font-size: 11px; color: var(--fumaca) }
-.rodape-marca { font-size: 34.7vw; line-height: .74; letter-spacing: -.01em; text-align: center; margin-bottom: -2vw }
+.rodape-marca { font-size: clamp(120px, 20vw, 300px); line-height: .74; letter-spacing: -.01em; text-align: center; margin-bottom: -.06em }
 
 /* Página da peça */
 .peca { display: grid; grid-template-columns: minmax(0, 1fr) 520px }
