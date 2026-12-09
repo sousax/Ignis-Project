@@ -18,7 +18,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ o
     <main>
       <section className="capa">
         <img className="logo" src="/ignis-logo.svg" alt="Ignis" />
-        <p>Roupa feita de fogo lento. Poucas peças, cada uma num colorway só, e só quando vale a pena.</p>
+        <p>Roupa feita de fogo lento. Poucas peças, um colorway cada.</p>
       </section>
       <Link className="drop" href={`/pecas/${p.slug}`}>
         <img src={p.fotos[0].src} alt={p.fotos[0].alt} />
@@ -30,10 +30,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ o
       </Link>
       <section className="lista" id="lista">
         <h3>Lista de espera</h3>
-        {ok ? <p role="status">Pronto, você está na lista.</p> : (
+        {ok ? <p role="status">Você está na lista.</p> : (
           <form className="linha" action={entrarNaLista}>
             <input name="email" type="email" required placeholder="seu e-mail" aria-label="seu e-mail" />
-            <button>avisar</button>
+            <button>me avisa</button>
           </form>
         )}
       </section>

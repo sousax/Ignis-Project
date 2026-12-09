@@ -9,7 +9,7 @@ const caslon = Libre_Caslon_Display({ subsets: ['latin'], weight: '400', variabl
 
 export const metadata: Metadata = {
   title: 'Ignis',
-  description: 'Roupa feita de fogo lento. Poucas peças, cada uma num colorway só.',
+  description: 'Roupa feita de fogo lento. Poucas peças, um colorway cada.',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

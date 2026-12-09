@@ -39,7 +39,7 @@ export default async function PaginaDaPeca(props: Props) {
       </div>
       <form className="info" action={queroEssa.bind(null, p.slug)}>
         <h1>{p.nome}</h1>
-        <div className="preco">{p.drop} · {preco(p)} (preço fictício, ainda não vendemos)</div>
+        <div className="preco">{p.drop} · {preco(p)} · ainda não está à venda</div>
         <p>{p.descricao}</p>
         <fieldset className="tams">
           <legend>Tamanho</legend>
