@@ -3,7 +3,6 @@ import { redirect } from 'next/navigation'
 import { abreEm, parcelas, pecas, preco } from '@/pecas'
 import { email, gravar } from '@/db'
 import { Contagem } from './contagem'
-import { Faixa } from './faixa'
 
 async function entrarNaLista(form: FormData) {
   'use server'
@@ -17,7 +16,7 @@ async function entrarNaLista(form: FormData) {
 export default async function Home({ searchParams }: { searchParams: Promise<{ ok?: string; erro?: string }> }) {
   const { ok, erro } = await searchParams
   const p = pecas[0]
-  const [capa, frente, costas, logo] = p.fotos
+  const [capa, frente, costas, logo, chama] = p.fotos
   const slides = [[capa, 'DROP 01'], [frente, 'FRENTE'], [costas, 'COSTAS']] as const
   return (
     <main>
@@ -63,10 +62,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ o
         </div>
       </section>
 
-      <Faixa className="grande" itens={['Fogo lento', 'Drop 01']} />
-
       <section className="lista" id="lista">
-        <div className="lista-foto"><img src={logo.src} alt="" /></div>
+        <div className="lista-foto"><img src={chama.src} alt="" /></div>
         <div className="lista-copy">
           <div>
             <span className="mono">ABRE EM</span>
