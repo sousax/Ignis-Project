@@ -1,12 +1,18 @@
 import Link from 'next/link'
+import { redirect } from 'next/navigation'
 import { pecas } from '@/pecas'
+import { email, gravar } from '@/db'
 
-// ainda não grava: "Quero essa e lista de espera gravando" liga ao Supabase
-async function entrarNaLista() {
+async function entrarNaLista(form: FormData) {
   'use server'
+  const e = email(form.get('email'))
+  if (!e) return
+  await gravar('ignis_waitlist', { email: e }, 'email', 'ignore')
+  redirect('/?ok=1#lista')
 }
 
-export default function Home() {
+export default async function Home({ searchParams }: { searchParams: Promise<{ ok?: string }> }) {
+  const { ok } = await searchParams
   const p = pecas[0]
   return (
     <main>
@@ -22,12 +28,14 @@ export default function Home() {
           <span>ver a peça →</span>
         </div>
       </Link>
-      <section className="lista">
+      <section className="lista" id="lista">
         <h3>Lista de espera</h3>
-        <form className="linha" action={entrarNaLista}>
-          <input name="email" type="email" required placeholder="seu e-mail" aria-label="seu e-mail" />
-          <button>avisar</button>
-        </form>
+        {ok ? <p role="status">Pronto, você está na lista.</p> : (
+          <form className="linha" action={entrarNaLista}>
+            <input name="email" type="email" required placeholder="seu e-mail" aria-label="seu e-mail" />
+            <button>avisar</button>
+          </form>
+        )}
       </section>
     </main>
   )
