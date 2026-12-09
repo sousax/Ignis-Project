@@ -17,7 +17,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ o
   return (
     <main>
       <section className="hero">
-        <img className="hero-image" src="/pecas/camiseta-ignis-flame/4-chama.jpg" alt="" />
+        <img className="hero-image" src="/pecas/camiseta-ignis-flame/capa.webp" alt="Dois modelos com a camiseta cinza de chamas pretas, de frente e de costas" />
         <div className="hero-content">
           <p className="eyebrow"><b /> {p.drop.toUpperCase()}</p>
           <h1>FOGO<br />LENTO<span>.</span></h1>

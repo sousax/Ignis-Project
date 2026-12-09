@@ -1,13 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Metal_Mania } from 'next/font/google'
+import { Anton } from 'next/font/google'
 import localFont from 'next/font/local'
 import { pecas } from '@/pecas'
 import './globals.css'
 
 // Títulos: DejaVu Sans Condensed Bold (licença livre), recortada para latim.
 const display = localFont({ src: './fonts/dejavu-condensed-bold.woff2', weight: '700', variable: '--f-display' })
-const marca = Metal_Mania({ subsets: ['latin'], weight: '400', variable: '--f-marca' })
+const marca = Anton({ subsets: ['latin'], weight: '400', variable: '--f-marca' })
 
 export const metadata: Metadata = {
   title: 'Ignis',
