@@ -12,7 +12,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ignis Vitrine Protótipo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600&family=Libre+Caslon+Display&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root { --cinza:#6b6b6b; --preto:#0d0d0d; --off:#ecebe8; --roxo:#9b2fc9; }
   * { box-sizing:border-box; margin:0; padding:0 }
@@ -56,20 +56,20 @@
   .B nav a { color:inherit; cursor:pointer; text-decoration:none } .B nav .logo { height:40px }
   .B .capa { display:grid; place-items:center; text-align:center; min-height:72vh; padding:24px }
   .B .capa .logo { height:min(46vh,380px) }
-  .B .capa p { font-family:'Instrument Serif'; font-size:clamp(26px,4vw,44px); line-height:1.15; max-width:720px; margin-top:28px }
+  .B .capa p { font-family:'Libre Caslon Display'; font-size:clamp(26px,4vw,44px); line-height:1.15; max-width:720px; margin-top:28px }
   .B .drop { display:grid; grid-template-columns:1.2fr 1fr; gap:24px; align-items:end; padding:24px; border-top:1px solid #0002; cursor:pointer }
   .B .drop small { font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:#666 }
-  .B .drop h2 { font-family:'Instrument Serif'; font-weight:400; font-size:clamp(36px,6vw,72px); line-height:1 }
+  .B .drop h2 { font-family:'Libre Caslon Display'; font-weight:400; font-size:clamp(36px,6vw,72px); line-height:1 }
   .B .drop span { text-decoration:underline }
   .B .lista { padding:64px 24px; text-align:center }
-  .B .lista h3 { font-family:'Instrument Serif'; font-weight:400; font-size:32px; margin-bottom:16px }
+  .B .lista h3 { font-family:'Libre Caslon Display'; font-weight:400; font-size:32px; margin-bottom:16px }
   .B form.linha { display:flex; max-width:460px; margin:0 auto; border-bottom:1px solid var(--preto) }
   .B form.linha input { flex:1; border:0; background:none; padding:12px 0; outline:none }
   .B form.linha button { border:0; background:none; text-transform:uppercase; letter-spacing:.08em; font-size:13px; cursor:pointer }
   .B .peca { display:grid; grid-template-columns:1.3fr 1fr; gap:24px; padding:0 24px }
   .B .galeria { display:grid; gap:8px }
   .B .info { position:sticky; top:24px; align-self:start; padding-top:8px }
-  .B .info h1 { font-family:'Instrument Serif'; font-weight:400; font-size:48px; line-height:1 }
+  .B .info h1 { font-family:'Libre Caslon Display'; font-weight:400; font-size:48px; line-height:1 }
   .B .info .preco { margin:12px 0 20px; color:#555 }
   .B .info p { line-height:1.55; margin-bottom:24px }
   .B .tams { display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--preto); margin-bottom:12px }
@@ -140,9 +140,8 @@
     <section class="peca">
       <div class="galeria"><div class="foto frente"></div><div class="foto costas"></div><div class="foto det-logo"></div><div class="foto det-chama"></div></div>
       <form class="info" data-tipo="interesse">
-        <small style="text-transform:uppercase;letter-spacing:.1em;font-size:12px;color:#666">Drop 01 — Cinza/Preto</small>
         <h1>Camiseta Ignis Flame</h1>
-        <div class="preco">R$ 149 (preço fictício, ainda não vendemos)</div>
+        <div class="preco">Drop 01, cinza/preto · R$ 149 (preço fictício, ainda não vendemos)</div>
         <p>Oversized, malha pesada lavada, chamas tribais em silk preto na frente, costas e manga. Logo bordada no peito.</p>
         <div class="tams"></div>
         <input name="email" type="email" required placeholder="seu e-mail">
