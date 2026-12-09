@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { pecas, preco } from '@/pecas'
@@ -20,7 +21,12 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ o
       <section className="hero">
         <img className="hero-image" src="/pecas/camiseta-ignis-flame/capa.webp" alt="Dois modelos com a camiseta cinza de chamas pretas, de frente e de costas" />
         <div className="hero-content">
-          <h1>Roupa feita de fogo lento<span>.</span></h1>
+          <h1>
+            {'Roupa feita de fogo lento'.split(' ').map((w, i, ws) => (
+              <Fragment key={w}><span className="mascara"><span style={{ '--i': i } as React.CSSProperties}>{w}</span></span>{i < ws.length - 1 && ' '}</Fragment>
+            ))}
+            <span className="ponto">.</span>
+          </h1>
           <p>Poucas peças, um colorway cada.</p>
           <Link className="button primary" href={`/pecas/${p.slug}`}>ver a peça →</Link>
         </div>
