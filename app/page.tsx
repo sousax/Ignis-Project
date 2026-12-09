@@ -27,7 +27,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ o
           <span className="mono">{p.drop.toUpperCase()}</span>
           <h1>Vista<br /> o fogo.</h1>
           <div className="hero-pe">
-            <p>Poucas peças, um colorway cada.</p>
+            <p>Poucas peças, nenhuma repetida.</p>
             <div className="acoes">
               <Link className="button escuro" href="#pecas">ver peças →</Link>
               <Link className="button vazado" href="#lista">Lista de espera</Link>
@@ -62,7 +62,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ o
 
       <section className="manifesto" id="manifesto">
         <span className="mono">MANIFESTO</span>
-        <p>Feita de brasa. Poucas peças, <em>um colorway cada.</em></p>
+        <p>Feita de brasa. Poucas peças, <em>nenhuma repetida.</em></p>
       </section>
 
       <section id="lookbook">
