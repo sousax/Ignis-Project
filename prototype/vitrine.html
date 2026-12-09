@@ -1,0 +1,237 @@
+<!doctype html>
+<!--
+  PROTÓTIPO DESCARTÁVEL. Ticket "Direção visual da vitrine" (#5, mapa #1).
+  Três direções radicalmente diferentes para home + página da peça, trocadas por ?variant=A|B|C
+  (setas ← → ou a barra no rodapé). Nada é salvo: os formulários só mostram o que seria gravado.
+  Rodar da raiz do repo:  python3 -m http.server 8000  →  http://localhost:8000/prototype/vitrine.html
+  Dados da peça são provisórios (ticket "A peça do Drop 01" decide).
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ignis Vitrine Protótipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --cinza:#6b6b6b; --preto:#0d0d0d; --off:#ecebe8; --roxo:#9b2fc9; }
+  * { box-sizing:border-box; margin:0; padding:0 }
+  body { background:var(--off); color:var(--preto); font-family:Archivo, system-ui, sans-serif; }
+  button, input { font:inherit; color:inherit }
+  .logo { display:inline-block; background:currentColor; aspect-ratio:1820/2702;
+    -webkit-mask:url(../public/ignis-logo.svg) center/contain no-repeat; mask:url(../public/ignis-logo.svg) center/contain no-repeat; }
+  /* recortes do painel do mockup: frente, costas, detalhe logo, detalhe chama */
+  .foto { background:url(../ref/drop-01-camiseta-mockup.png) no-repeat; background-size:200% auto; width:100% }
+  .frente { aspect-ratio:758/630; background-position:0 0 }
+  .costas { aspect-ratio:758/630; background-position:100% 0 }
+  .det-logo { aspect-ratio:758/360; background-position:0 100% }
+  .det-chama { aspect-ratio:758/360; background-position:100% 100% }
+  [hidden] { display:none !important }
+
+  /* ---------- A: a home É a peça. Escuro, foto gigante, barra fixa "quero essa" ---------- */
+  .A { background:var(--preto); color:#e9e9e9; min-height:100vh; padding-bottom:140px }
+  .A header { position:sticky; top:0; z-index:5; display:flex; justify-content:space-between; align-items:center; padding:14px 20px; background:#0d0d0dcc; backdrop-filter:blur(8px) }
+  .A header .logo { height:34px }
+  .A header a { color:#999; font-size:13px; text-decoration:none }
+  .A .hero { position:relative }
+  .A .hero .foto { filter:grayscale(.2) }
+  .A .hero h1 { position:absolute; left:20px; bottom:16px; font-family:Anton; font-size:clamp(48px,12vw,160px); line-height:.85; text-transform:uppercase; letter-spacing:-.01em; color:#fff; mix-blend-mode:difference }
+  .A .tira { display:grid; grid-template-columns:1fr 1fr; gap:2px }
+  .A .texto { max-width:620px; margin:48px 20px; font-size:18px; line-height:1.5; color:#bbb }
+  .A .texto b { color:#fff }
+  .A .barra { position:fixed; left:0; right:0; bottom:0; z-index:6; background:#151515; border-top:1px solid #2a2a2a; padding:12px 16px 64px; display:flex; flex-wrap:wrap; gap:10px; align-items:center }
+  .A .barra .nome { flex:1 1 180px; font-size:14px } .A .barra .nome b { display:block; font-size:16px }
+  .A .tams { display:flex; gap:6px }
+  .A .tams button { width:42px; height:42px; border:1px solid #444; background:none; border-radius:999px; cursor:pointer }
+  .A .tams button[aria-pressed=true] { background:#fff; color:#000; border-color:#fff }
+  .A .barra input { flex:1 1 200px; height:42px; padding:0 14px; background:#000; border:1px solid #444; border-radius:999px }
+  .A .cta { height:42px; padding:0 22px; border:0; border-radius:999px; background:#fff; color:#000; font-weight:600; cursor:pointer }
+  .A .espera { margin:64px 20px; border-top:1px solid #2a2a2a; padding-top:32px; display:flex; flex-wrap:wrap; gap:12px; align-items:center }
+  .A .espera p { flex:1 1 260px; color:#999 }
+  .A .espera input { height:42px; padding:0 14px; background:#000; border:1px solid #444; border-radius:999px; flex:1 1 220px }
+
+  /* ---------- B: home de marca (manifesto) → página da peça separada, claro e editorial ---------- */
+  .B { min-height:100vh; padding-bottom:80px }
+  .B nav { display:flex; justify-content:space-between; align-items:center; padding:18px 24px; font-size:13px; letter-spacing:.08em; text-transform:uppercase }
+  .B nav a { color:inherit; cursor:pointer; text-decoration:none } .B nav .logo { height:40px }
+  .B .capa { display:grid; place-items:center; text-align:center; min-height:72vh; padding:24px }
+  .B .capa .logo { height:min(46vh,380px) }
+  .B .capa p { font-family:'Instrument Serif'; font-size:clamp(26px,4vw,44px); line-height:1.15; max-width:720px; margin-top:28px }
+  .B .drop { display:grid; grid-template-columns:1.2fr 1fr; gap:24px; align-items:end; padding:24px; border-top:1px solid #0002; cursor:pointer }
+  .B .drop small { font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:#666 }
+  .B .drop h2 { font-family:'Instrument Serif'; font-weight:400; font-size:clamp(36px,6vw,72px); line-height:1 }
+  .B .drop span { text-decoration:underline }
+  .B .lista { padding:64px 24px; text-align:center }
+  .B .lista h3 { font-family:'Instrument Serif'; font-weight:400; font-size:32px; margin-bottom:16px }
+  .B form.linha { display:flex; max-width:460px; margin:0 auto; border-bottom:1px solid var(--preto) }
+  .B form.linha input { flex:1; border:0; background:none; padding:12px 0; outline:none }
+  .B form.linha button { border:0; background:none; text-transform:uppercase; letter-spacing:.08em; font-size:13px; cursor:pointer }
+  .B .peca { display:grid; grid-template-columns:1.3fr 1fr; gap:24px; padding:0 24px }
+  .B .galeria { display:grid; gap:8px }
+  .B .info { position:sticky; top:24px; align-self:start; padding-top:8px }
+  .B .info h1 { font-family:'Instrument Serif'; font-weight:400; font-size:48px; line-height:1 }
+  .B .info .preco { margin:12px 0 20px; color:#555 }
+  .B .info p { line-height:1.55; margin-bottom:24px }
+  .B .tams { display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--preto); margin-bottom:12px }
+  .B .tams button { padding:12px 0; border:0; border-right:1px solid var(--preto); background:none; cursor:pointer }
+  .B .tams button:last-child { border:0 } .B .tams button[aria-pressed=true] { background:var(--preto); color:var(--off) }
+  .B .info input { width:100%; padding:12px; border:1px solid var(--preto); background:none; margin-bottom:12px }
+  .B .cta { width:100%; padding:16px; background:var(--preto); color:var(--off); border:0; text-transform:uppercase; letter-spacing:.1em; cursor:pointer }
+  @media (max-width:760px) { .B .peca, .B .drop { grid-template-columns:1fr } .B .info { position:static } }
+
+  /* ---------- C: ficha técnica / terminal. Mono, grade aparente, roxo do colorway da logo ---------- */
+  .C { background:#000; color:#d6d6d6; font-family:'JetBrains Mono', monospace; font-size:13px; min-height:100vh; padding:16px 16px 90px }
+  .C .grade { border:1px solid #333; display:grid; grid-template-columns:repeat(12,1fr) }
+  .C .cel { border:1px solid #333; padding:12px; margin:-1px 0 0 -1px }
+  .C .topo { grid-column:span 12; display:flex; gap:16px; align-items:center; justify-content:space-between }
+  .C .topo .logo { height:28px; color:var(--roxo) }
+  .C .roxo { color:var(--roxo) }
+  .C h1 { font-size:clamp(28px,6vw,64px); font-weight:700; letter-spacing:-.03em; line-height:1; color:#fff; text-transform:uppercase }
+  .C .linhad { grid-column:span 12; display:grid; grid-template-columns:60px 1fr 120px 100px 90px; gap:12px; cursor:pointer }
+  .C .linhad:hover { background:#111 }
+  .C .k { color:#666; text-transform:uppercase; font-size:11px }
+  .C table { width:100%; border-collapse:collapse } .C td { padding:6px 0; border-bottom:1px dashed #333 } .C td:first-child { color:#666; width:40% }
+  .C .tams { display:flex; gap:0 } .C .tams button { flex:1; padding:10px 0; background:none; border:1px solid #333; margin-left:-1px; cursor:pointer }
+  .C .tams button[aria-pressed=true] { background:var(--roxo); color:#000; border-color:var(--roxo) }
+  .C input { width:100%; padding:10px; background:#000; border:1px solid #333; margin:8px 0; outline-color:var(--roxo) }
+  .C .cta { width:100%; padding:12px; background:var(--roxo); color:#000; border:0; font-weight:700; cursor:pointer; text-transform:uppercase }
+  .C a { color:var(--roxo); cursor:pointer }
+  @media (max-width:760px) { .C .cel { grid-column:span 12 !important } .C .linhad { grid-template-columns:1fr 1fr } }
+
+  /* ---------- switcher (fora do design) ---------- */
+  #sw { position:fixed; left:50%; bottom:12px; transform:translateX(-50%); z-index:99; display:flex; align-items:center; gap:4px; background:#ffe600; color:#000; font:600 13px system-ui; border-radius:999px; padding:4px; box-shadow:0 4px 20px #0006 }
+  #sw button { border:0; background:#000; color:#ffe600; width:30px; height:30px; border-radius:999px; cursor:pointer }
+  #sw span { padding:0 10px; white-space:nowrap }
+  #estado { position:fixed; right:12px; bottom:60px; z-index:99; max-width:320px; background:#ffe600; color:#000; font:12px/1.4 ui-monospace,monospace; padding:10px 12px; border-radius:8px; white-space:pre-wrap; box-shadow:0 4px 20px #0006 }
+</style>
+</head>
+<body>
+
+<!-- ===================== A ===================== -->
+<main class="A" data-v="A" hidden>
+  <header><span class="logo"></span><a href="#espera">lista de espera ↓</a></header>
+  <section class="hero"><div class="foto frente"></div><h1>Drop 01<br>Cinza/Preto</h1></section>
+  <div class="tira"><div class="foto costas"></div><div class="foto det-logo" style="aspect-ratio:758/630;background-size:400% auto;background-position:8% 92%"></div></div>
+  <div class="texto"><p><b>Camiseta Ignis Flame.</b> Oversized, malha pesada, chamas tribais em preto sobre cinza lavado. Uma peça, um colorway. Se você quer, diz qual tamanho e a gente avisa quando sair.</p></div>
+  <div class="foto det-chama"></div>
+  <section class="espera" id="espera"><p>Ainda não é a sua? Entra na lista de espera e fica sabendo de tudo primeiro.</p>
+    <form data-tipo="lista_de_espera"><input name="email" type="email" required placeholder="seu e-mail"> <button class="cta">entrar</button></form></section>
+  <form class="barra" data-tipo="interesse">
+    <div class="nome"><b>Camiseta Ignis Flame</b>R$ 149 · fictício</div>
+    <div class="tams"></div>
+    <input name="email" type="email" required placeholder="seu e-mail">
+    <button class="cta">quero essa</button>
+  </form>
+</main>
+
+<!-- ===================== B ===================== -->
+<main class="B" data-v="B" hidden>
+  <nav><a data-ir="home">Ignis</a><span class="logo"></span><a data-ir="peca">Drop 01</a></nav>
+  <div data-view="home">
+    <section class="capa"><div><span class="logo"></span><p>Roupa feita de fogo lento. Poucas peças, cada uma num colorway só, e só quando vale a pena.</p></div></section>
+    <section class="drop" data-ir="peca">
+      <div class="foto frente"></div>
+      <div><small>Drop 01 — Cinza/Preto</small><h2>Camiseta Ignis Flame</h2><p style="margin-top:12px"><span>ver a peça →</span></p></div>
+    </section>
+    <section class="lista"><h3>Lista de espera</h3>
+      <form class="linha" data-tipo="lista_de_espera"><input name="email" type="email" required placeholder="seu e-mail"><button>avisar</button></form></section>
+  </div>
+  <div data-view="peca">
+    <section class="peca">
+      <div class="galeria"><div class="foto frente"></div><div class="foto costas"></div><div class="foto det-logo"></div><div class="foto det-chama"></div></div>
+      <form class="info" data-tipo="interesse">
+        <small style="text-transform:uppercase;letter-spacing:.1em;font-size:12px;color:#666">Drop 01 — Cinza/Preto</small>
+        <h1>Camiseta Ignis Flame</h1>
+        <div class="preco">R$ 149 (preço fictício, ainda não vendemos)</div>
+        <p>Oversized, malha pesada lavada, chamas tribais em silk preto na frente, costas e manga. Logo bordada no peito.</p>
+        <div class="tams"></div>
+        <input name="email" type="email" required placeholder="seu e-mail">
+        <button class="cta">quero essa</button>
+      </form>
+    </section>
+  </div>
+</main>
+
+<!-- ===================== C ===================== -->
+<main class="C" data-v="C" hidden>
+  <div class="grade">
+    <div class="cel topo"><span class="logo"></span><span>IGNIS / <a data-ir="home">índice</a> / <a data-ir="peca">01</a></span><span class="roxo">● status: validando interesse</span></div>
+  </div>
+  <div data-view="home">
+    <div class="grade">
+      <div class="cel" style="grid-column:span 12;padding:40px 12px"><h1>Ignis<br><span class="roxo">drops</span></h1></div>
+      <div class="cel linhad"><span class="k">nº</span><span class="k">peça</span><span class="k">colorway</span><span class="k">preço*</span><span class="k">estado</span></div>
+      <div class="cel linhad" data-ir="peca"><span>01</span><span>Camiseta Ignis Flame →</span><span>cinza/preto</span><span>R$ 149</span><span class="roxo">aberto</span></div>
+      <div class="cel linhad" style="color:#444"><span>02</span><span>████████████</span><span>███/███</span><span>—</span><span>em breve</span></div>
+      <div class="cel" style="grid-column:span 12"><span class="k">* preços fictícios. nada é vendido ainda.</span></div>
+      <form class="cel" style="grid-column:span 12" data-tipo="lista_de_espera"><span class="k">lista de espera</span><input name="email" type="email" required placeholder="> seu e-mail_"><button class="cta">entrar</button></form>
+    </div>
+  </div>
+  <div data-view="peca">
+    <div class="grade">
+      <div class="cel" style="grid-column:span 7"><div class="foto frente"></div></div>
+      <form class="cel" style="grid-column:span 5" data-tipo="interesse">
+        <span class="k">01 / drop 01</span>
+        <h1 style="font-size:32px;margin:8px 0 16px">Camiseta<br>Ignis Flame</h1>
+        <table><tr><td>colorway</td><td>cinza / preto</td></tr><tr><td>modelagem</td><td>oversized</td></tr><tr><td>malha</td><td>pesada, lavada</td></tr><tr><td>estampa</td><td>silk, frente + costas</td></tr><tr><td>preço</td><td>R$ 149 <span class="k">(fictício)</span></td></tr></table>
+        <p class="k" style="margin:16px 0 6px">tamanho</p><div class="tams"></div>
+        <input name="email" type="email" required placeholder="> seu e-mail_">
+        <button class="cta">[ quero essa ]</button>
+      </form>
+      <div class="cel" style="grid-column:span 4"><div class="foto costas"></div></div>
+      <div class="cel" style="grid-column:span 4"><div class="foto det-logo"></div></div>
+      <div class="cel" style="grid-column:span 4"><div class="foto det-chama"></div></div>
+    </div>
+  </div>
+</main>
+
+<div id="sw"><button id="prev" aria-label="anterior">←</button><span id="lbl"></span><button id="next" aria-label="próxima">→</button></div>
+<div id="estado" hidden></div>
+
+<script>
+const NOMES = { A:'A · a home é a peça', B:'B · manifesto + página da peça', C:'C · ficha técnica / terminal' };
+const KEYS = Object.keys(NOMES);
+const TAMANHOS = ['P','M','G','GG'];
+const q = new URLSearchParams(location.search);
+let v = KEYS.includes(q.get('variant')) ? q.get('variant') : 'A';
+let view = q.get('view') === 'peca' ? 'peca' : 'home';
+
+document.querySelectorAll('.tams').forEach(box => {
+  box.innerHTML = TAMANHOS.map(t => `<button type="button" aria-pressed="false">${t}</button>`).join('');
+  box.onclick = e => { if (e.target.tagName !== 'BUTTON') return;
+    box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === e.target)); };
+});
+
+function render() {
+  document.querySelectorAll('main').forEach(m => m.hidden = m.dataset.v !== v);
+  document.querySelectorAll('[data-view]').forEach(el => el.hidden = el.dataset.view !== view);
+  document.getElementById('lbl').textContent = NOMES[v] + (v === 'A' ? '' : ` · ${view}`);
+  const p = new URLSearchParams({ variant: v }); if (view === 'peca') p.set('view', 'peca');
+  history.replaceState(null, '', '?' + p);
+  scrollTo(0, 0);
+}
+const passo = d => { v = KEYS[(KEYS.indexOf(v) + d + KEYS.length) % KEYS.length]; render(); };
+document.getElementById('prev').onclick = () => passo(-1);
+document.getElementById('next').onclick = () => passo(1);
+addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea,[contenteditable]')) return;
+  if (e.key === 'ArrowLeft') passo(-1); if (e.key === 'ArrowRight') passo(1);
+});
+document.addEventListener('click', e => { const a = e.target.closest('[data-ir]'); if (a) { view = a.dataset.ir; render(); } });
+
+// mostra o que seria gravado (nada é salvo)
+document.querySelectorAll('form').forEach(f => f.onsubmit = e => {
+  e.preventDefault();
+  const reg = { tabela: f.dataset.tipo, email: f.email.value };
+  if (f.dataset.tipo === 'interesse') {
+    const t = f.querySelector('[aria-pressed=true]');
+    if (!t) return alert('escolhe um tamanho');
+    Object.assign(reg, { peca: 'drop-01-camiseta', tamanho: t.textContent });
+  }
+  const box = document.getElementById('estado');
+  box.hidden = false; box.textContent = 'seria gravado:\n' + JSON.stringify(reg, null, 2);
+});
+render();
+</script>
+</body>
+</html>
