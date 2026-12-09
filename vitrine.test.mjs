@@ -11,6 +11,7 @@ const supabase = createServer((req, res) => {
   let corpo = ''
   req.on('data', c => (corpo += c))
   req.on('end', () => {
+    // 'http://x' é só base pro parse: req.url vem relativo (path + query).
     recebidas.push({ url: new URL(req.url, 'http://x'), headers: req.headers, corpo })
     res.writeHead(status).end()
   })
@@ -40,7 +41,8 @@ async function enviar(caminho, campos) {
   const form = (await (await fetch(url)).text()).match(/<form[^>]*>([\s\S]*?)<\/form>/)[1]
   const dados = new FormData()
   for (const [, nome, valor] of form.matchAll(/<input type="hidden" name="([^"]+)"(?: value="([^"]*)")?/g))
-    dados.append(nome, (valor ?? '').replaceAll('&quot;', '"').replaceAll('&amp;', '&'))
+    dados.append(nome, (valor ?? '').replace(/&#(x?)([0-9a-f]+);/gi, (_, x, n) => String.fromCodePoint(parseInt(n, x ? 16 : 10)))
+      .replaceAll('&quot;', '"').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&'))
   for (const [k, v] of Object.entries(campos)) dados.append(k, v)
   return fetch(url, { method: 'POST', headers: { origin: base }, body: dados, redirect: 'manual' })
 }
@@ -94,8 +96,18 @@ test('quero essa repetido com outro tamanho grava o novo tamanho com merge', asy
   await queroEssa({ tamanho: 'GG', email: 'teste@ignis.test' })
   await queroEssa({ tamanho: 'M', email: 'teste@ignis.test' })
   assert.equal(recebidas.length, 2)
+  assert.equal(recebidas[1].url.pathname, '/rest/v1/ignis_interests')
+  assert.equal(recebidas[1].url.searchParams.get('on_conflict'), 'email,piece_slug')
   assert.match(recebidas[1].headers.prefer, /resolution=merge-duplicates/)
   assert.equal(JSON.parse(recebidas[1].corpo).size, 'M')
+})
+
+test('quero essa não confirma se o Supabase falha', async () => {
+  status = 500
+  const r = await queroEssa({ tamanho: 'M', email: 'teste@ignis.test' })
+  assert.equal(recebidas.length, 1)
+  assert.equal(r.headers.get('location'), null)
+  assert.doesNotMatch(await r.text(), /Anotado\./)
 })
 
 for (const [caso, campos] of [
@@ -112,6 +124,8 @@ for (const [caso, campos] of [
 test('home mostra os textos finais', async () => {
   const html = await (await fetch(base)).text()
   assert.match(html, /Roupa feita de fogo lento\. Poucas peças, um colorway cada\./)
+  assert.match(html, /<meta name="description" content="Roupa feita de fogo lento\. Poucas peças, um colorway cada\."/)
+  assert.match(html, /Lista de espera/)
   assert.match(html, /ver a peça →/)
   assert.match(html, /<button[^>]*>me avisa<\/button>/)
 })
@@ -119,7 +133,9 @@ test('home mostra os textos finais', async () => {
 test('página da peça mostra os textos finais', async () => {
   const html = await (await fetch(base + peca)).text()
   assert.match(html, /quero essa/)
-  assert.match(html, /ainda não está à venda/)
+  // texto visível: sem tags nem os <!-- --> que o React põe entre interpolações
+  assert.match(html.replace(/<[^>]*>/g, ''), /Drop 01 — Cinza\/Preto · R\$ 149 · ainda não está à venda/)
+  assert.match(html, /<p>Oversized, algodão, chamas tribais em preto sobre cinza lavado\. Uma peça, um colorway\.<\/p>/)
   assert.doesNotMatch(html, /fictício/i)
 })
 
