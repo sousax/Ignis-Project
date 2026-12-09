@@ -38,10 +38,11 @@ export default async function PaginaDaPeca(props: Props) {
         {p.fotos.map(f => <img key={f.src} src={f.src} alt={f.alt} />)}
       </div>
       <form className="info" action={queroEssa.bind(null, p.slug)}>
+        <p className="eyebrow"><b /> {p.drop.toUpperCase()}</p>
         <h1>{p.nome}</h1>
         <div className="preco">{p.drop} · {preco(p)} · ainda não está à venda</div>
         <p>{p.descricao}</p>
-        <fieldset className="tams">
+        <fieldset className="sizes">
           <legend>Tamanho</legend>
           {p.tamanhos.map(t => (
             <label key={t}><input type="radio" name="tamanho" value={t} required />{t}</label>
@@ -49,7 +50,7 @@ export default async function PaginaDaPeca(props: Props) {
         </fieldset>
         {ok ? <p role="status">Anotado. A gente avisa quando sair.</p> : <>
           <input name="email" type="email" required placeholder="seu e-mail" aria-label="seu e-mail" />
-          <button className="cta">quero essa</button>
+          <button className="button primary">quero essa</button>
         </>}
       </form>
     </main>
