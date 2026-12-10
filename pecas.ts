@@ -6,6 +6,8 @@ export type Peca = {
   preco: number
   // cor da amostra do colorway na página da peça
   cor: string
+  // aparece na home borrada, sem página nem "quero essa"
+  emBreve?: true
   descricao: string
   tamanhos: string[]
   fotos: { src: string; alt: string }[]
@@ -31,6 +33,7 @@ export const pecas: Peca[] = [
   },
   {
     slug: 'camiseta-ignis-flame-canario',
+    emBreve: true,
     nome: 'Camiseta Ignis Flame Canário',
     drop: 'Drop 01 — Canário Brasil',
     preco: 149,
@@ -44,6 +47,7 @@ export const pecas: Peca[] = [
   },
   {
     slug: 'camiseta-ignis-flame-bordo',
+    emBreve: true,
     nome: 'Camiseta Ignis Flame Bordô',
     drop: 'Drop 01 — Bordô/Creme',
     preco: 149,
@@ -57,6 +61,7 @@ export const pecas: Peca[] = [
   },
   {
     slug: 'camiseta-ignis-flame-marinho',
+    emBreve: true,
     nome: 'Camiseta Ignis Flame Marinho',
     drop: 'Drop 01 — Marinho/Azul-gelo',
     preco: 149,
@@ -69,6 +74,9 @@ export const pecas: Peca[] = [
     ],
   },
 ]
+
+// Peças com página e "quero essa".
+export const noAr = pecas.filter(p => !p.emBreve)
 
 const real = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 export const preco = (p: Peca) => real(p.preco)

@@ -40,6 +40,12 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ o
           {pecas.map(p => {
             // sem foto de capa própria, a frente já é a primeira
             const [frente, costas] = p.fotos.length > 2 ? p.fotos.slice(1) : p.fotos
+            if (p.emBreve) return (
+              <div className="card embreve" key={p.slug}>
+                <div className="card-foto"><img src={frente.src} alt="" /></div>
+                <div className="card-meta"><h3>Em breve</h3><span>—</span></div>
+              </div>
+            )
             return (
               <Link className="card" href={`/pecas/${p.slug}`} key={p.slug}>
                 <div className="card-foto">

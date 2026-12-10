@@ -1,13 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
-import { abreEm, parcelas, pecas, preco } from '@/pecas'
+import { abreEm, noAr, parcelas, preco } from '@/pecas'
 import { email, gravar } from '@/db'
 import { ContagemCurta } from '../../contagem'
 
 async function queroEssa(slug: string, form: FormData) {
   'use server'
-  const p = pecas.find(p => p.slug === slug)
+  const p = noAr.find(p => p.slug === slug)
   const e = email(form.get('email'))
   const tamanho = String(form.get('tamanho'))
   if (!p) return
@@ -23,10 +23,10 @@ type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ ok?: s
 
 const achar = async ({ params }: Props) => {
   const { slug } = await params
-  return pecas.find(p => p.slug === slug) ?? notFound()
+  return noAr.find(p => p.slug === slug) ?? notFound()
 }
 
-export const generateStaticParams = () => pecas.map(p => ({ slug: p.slug }))
+export const generateStaticParams = () => noAr.map(p => ({ slug: p.slug }))
 export const dynamicParams = false
 
 export async function generateMetadata(props: Props): Promise<Metadata> {

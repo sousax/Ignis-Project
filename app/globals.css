@@ -59,6 +59,8 @@ h1, h2, .brand, .contagem b { font-family: var(--display); font-weight: 900; tex
 .card-foto { position: relative; aspect-ratio: 3/4; overflow: hidden; background: var(--foto) }
 .card-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .5s }
 .card:hover .card-foto img + img { opacity: 0 }
+.embreve .card-foto img { filter: blur(12px) saturate(.8); scale: 1.15 }
+.embreve h3, .embreve span { color: var(--texto-2) }
 .card-meta { display: flex; flex-direction: column; gap: 4px; font-size: 13px }
 .card-meta span { color: var(--texto-2) }
 .card-meta b { color: var(--carvao) }
