@@ -36,16 +36,24 @@ h1, h2, .brand, .contagem b { font-family: var(--display); font-weight: 900; tex
 /* Botões */
 .button, .linha button, .cta { height: 54px; padding: 0 30px; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; border: 0; transition: background-color .2s, color .2s }
 .escuro { background: var(--carvao); color: var(--cinza) }
+.claro { background: var(--cinza); color: var(--carvao) }
 .vazado { border: 1px solid var(--carvao) }
-.escuro:hover, .vazado:hover, .linha button:hover, .cta:hover { background: var(--brasa); color: var(--carvao); border-color: var(--brasa) }
+.escuro:hover, .claro:hover, .vazado:hover, .linha button:hover, .cta:hover { background: var(--brasa); color: var(--carvao); border-color: var(--brasa) }
 
-/* Hero: texto à esquerda, foto à direita */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) clamp(380px, 39vw, 640px); height: clamp(560px, 43vw, 700px); border-bottom: 1px solid var(--carvao) }
-.hero > img { width: 100%; height: 100%; object-fit: cover; background: var(--carvao) }
-.hero-texto { padding: 48px var(--gutter); display: flex; flex-direction: column; justify-content: space-between; gap: 32px }
-.hero h1 { font-size: clamp(76px, 10.4vw, 160px); line-height: .84 }
-.hero-pe { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap }
-.hero-pe p { font-size: 18px; line-height: 1.45; color: var(--fuligem); max-width: 340px }
+/* Hero: foto de ponta a ponta, texto claro por cima */
+.hero { position: relative; height: max(640px, calc(100svh - 112px)); background: var(--carvao); color: var(--cinza); isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; padding: 48px var(--gutter) 0 }
+.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; z-index: -2 }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #121212f2 0%, #121212b3 35%, #12121200 65%), linear-gradient(0deg, #121212cc 0%, #12121200 25%) }
+.status { display: flex; align-items: center; gap: 10px; color: var(--cinza) }
+.status i { width: 7px; height: 7px; border-radius: 50%; background: var(--brasa) }
+.hero-texto { display: flex; flex-direction: column; gap: 24px }
+.hero h1 { font-size: clamp(88px, 13.5vw, 220px); line-height: .82 }
+.ponto { display: inline-block; width: .17em; height: .17em; margin-left: .04em; background: var(--brasa) }
+.hero-texto p { font-size: 18px; line-height: 1.45; color: var(--claro-2) }
+.hero .vazado { border-color: var(--cinza) }
+.hero-rodape { margin-top: 40px; height: 72px; border-top: 1px solid #e9e7e240; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; color: var(--cinza) }
+.hero-rodape b { font-weight: 400; color: var(--brasa) }
+.hero-rodape a { justify-self: end }
 .acoes { display: flex; gap: 12px; flex-wrap: wrap }
 
 /* Títulos de seção */
@@ -152,11 +160,13 @@ h1, h2, .brand, .contagem b { font-family: var(--display); font-weight: 900; tex
   .site-header nav { font-size: 11px; gap: 14px }
   .site-header nav:first-child a:not(:first-child) { display: none }
   .brand { font-size: 30px }
-  .hero { grid-template-columns: 1fr; height: auto }
-  .hero > img { aspect-ratio: 4/5; height: auto; order: -1 }
-  .hero-texto { padding: 32px var(--gutter) 40px }
-  .hero h1 { font-size: clamp(64px, 22vw, 96px) }
-  .acoes, .acoes .escuro { flex: 1 }
+  .hero { height: 640px; padding-top: 28px }
+  .hero > img { object-position: 70% center }
+  .hero::after { background: linear-gradient(0deg, #121212f2 0%, #121212b3 45%, #12121233 100%) }
+  .hero h1 { font-size: clamp(72px, 24vw, 104px) }
+  .acoes, .acoes .claro { flex: 1 }
+  .hero-rodape { grid-template-columns: 1fr auto; height: 56px }
+  .hero-rodape > span:first-child { display: none }
   .acoes .vazado { display: none }
   .secao-titulo { padding: 56px var(--gutter) 20px }
   .grade { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none }

@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { abreEm, parcelas, pecas, preco } from '@/pecas'
 import { email, gravar } from '@/db'
-import { Contagem } from './contagem'
+import { Contagem, ContagemCurta } from './contagem'
 
 async function entrarNaLista(form: FormData) {
   'use server'
@@ -20,18 +20,21 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ o
   return (
     <main>
       <section className="hero">
+        <img src={capa.src} alt={capa.alt} />
+        <span className="mono status"><i />{p.drop.toUpperCase()}</span>
         <div className="hero-texto">
-          <span className="mono">{p.drop.toUpperCase()}</span>
-          <h1>Vista<br /> o fogo.</h1>
-          <div className="hero-pe">
-            <p>Poucas peças, nenhuma repetida.</p>
-            <div className="acoes">
-              <Link className="button escuro" href="#pecas">ver peças →</Link>
-              <Link className="button vazado" href="#lista">Lista de espera</Link>
-            </div>
+          <h1>Vista<br /> o fogo<span className="ponto" aria-hidden /></h1>
+          <p>Poucas peças, nenhuma repetida.</p>
+          <div className="acoes">
+            <Link className="button claro" href="#pecas">ver peças →</Link>
+            <Link className="button vazado" href="#lista">Lista de espera</Link>
           </div>
         </div>
-        <img src={capa.src} alt={capa.alt} />
+        <div className="mono hero-rodape">
+          <span>{p.nome.toUpperCase()} — {preco(p)}</span>
+          <span>ABRE EM <b><ContagemCurta alvo={abreEm} /></b></span>
+          <a href="#pecas">ROLE ↓</a>
+        </div>
       </section>
 
       <section id="pecas">
