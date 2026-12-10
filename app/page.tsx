@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
-import { abreEm, parcelas, pecas, preco } from '@/pecas'
+import { abreEm, pecas, preco } from '@/pecas'
 import { email, gravar } from '@/db'
 import { Contagem, ContagemCurta } from './contagem'
 
@@ -44,10 +44,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ o
             // sem foto de capa própria, a frente já é a primeira
             const [frente, costas] = p.fotos.length > 2 ? p.fotos.slice(1) : p.fotos
             if (p.emBreve) return (
-              <div className="card embreve" key={p.slug}>
-                <div className="card-foto"><img src={frente.src} alt="" /></div>
-                <div className="card-meta"><h3>Em breve</h3><span>—</span></div>
-              </div>
+              <Link className="card embreve" href="#lista" key={p.slug}>
+                <div className="card-foto" style={{ background: p.cor }}><img src={frente.src} alt="" /></div>
+                <div className="card-meta"><h3>{p.drop.split(' — ')[1]}</h3><span>Em breve · <u>me avisa →</u></span></div>
+              </Link>
             )
             return (
               <Link className="card" href={`/pecas/${p.slug}`} key={p.slug}>
@@ -58,7 +58,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ o
                 </div>
                 <div className="card-meta">
                   <h3>{p.nome}</h3>
-                  <span><b>{preco(p)}</b> · {parcelas(p)}</span>
+                  <span><b>{preco(p)}</b></span>
                 </div>
               </Link>
             )

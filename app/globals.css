@@ -68,9 +68,11 @@ h1, h2, .brand, .contagem b { font-family: var(--display); font-weight: 900; tex
 .card-foto { position: relative; aspect-ratio: 1; overflow: hidden; background: #EDE8E4 }
 .card-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 10%; transition: opacity .5s }
 .card:hover .card-foto img + img { opacity: 0 }
-.embreve .card-foto { background: #F2F2F2 }
-.embreve .card-foto img { filter: blur(12px) saturate(.8); scale: 1.15 }
-.embreve h3, .embreve span { color: var(--texto-2) }
+/* em breve: a cor do colorway vira o campo, a peça é só a sombra dela */
+/* brightness leva o fundo #F2F2F2 da foto a branco, que o multiply some no campo */
+.embreve .card-foto img { mix-blend-mode: multiply; filter: brightness(1.06) blur(10px); scale: 1.1 }
+.embreve u { text-decoration-color: var(--brasa); text-underline-offset: 3px }
+.embreve:hover u { color: var(--carvao) }
 .card-meta { display: flex; flex-direction: column; gap: 4px; font-size: 13px }
 .card-meta span { color: var(--texto-2) }
 .card-meta b { color: var(--carvao) }
@@ -221,7 +223,7 @@ h1, h2, .brand, .contagem b { font-family: var(--display); font-weight: 900; tex
 
   /* espiada: a peça em breve desembaça um pouco no hover */
   .embreve .card-foto img { transition: filter .5s cubic-bezier(.16, 1, .3, 1) }
-  .embreve:hover .card-foto img { filter: blur(7px) saturate(.9) }
+  .embreve:hover .card-foto img { filter: brightness(1.06) blur(4px) }
 }
 @media (prefers-reduced-motion: reduce) {
   .aviso i { animation: none }
