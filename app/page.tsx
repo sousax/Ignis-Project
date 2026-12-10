@@ -46,7 +46,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ o
             if (p.emBreve) return (
               <Link className="card embreve" href="#lista" key={p.slug}>
                 <div className="card-foto" style={{ background: p.cor }}><img src={frente.src} alt="" /></div>
-                <div className="card-meta"><h3>{p.drop.split(' — ')[1]}</h3><span>Em breve · <u>me avisa →</u></span></div>
+                <div className="card-meta"><h3>{p.drop.split(' — ')[1]}</h3><span>Em breve · <span className="avisa">me avisa →</span></span></div>
               </Link>
             )
             return (
