@@ -43,7 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
           <div>
             <span className="mono">SOCIAL</span>
-            <a href="https://instagram.com/sousax.py">Instagram</a>
+            <a href="https://instagram.com/igniswear.br">Instagram</a>
           </div>
         </footer>
       </body>
