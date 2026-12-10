@@ -52,7 +52,7 @@ export default async function PaginaDaPeca(props: Props) {
         </div>
         <div className="bloco">
           <span className="mono">COLORWAY — {p.drop.split(' — ')[1].toUpperCase()}</span>
-          <span className="amostra" />
+          <span className="amostra" style={{ background: p.cor }} />
         </div>
         {ok ? <div role="status" className="feito">
           <p>Anotado. A gente avisa quando sair.</p>

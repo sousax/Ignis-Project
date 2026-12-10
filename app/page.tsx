@@ -13,13 +13,10 @@ async function entrarNaLista(form: FormData) {
   redirect('/?ok=1#lista')
 }
 
-// Vagas da grade até as próximas peças existirem.
-const embreve = [2, 3, 4]
-
 export default async function Home({ searchParams }: { searchParams: Promise<{ ok?: string; erro?: string }> }) {
   const { ok, erro } = await searchParams
   const p = pecas[0]
-  const [capa, frente, costas, logo, chama] = p.fotos
+  const [capa, , costas, logo, chama] = p.fotos
   return (
     <main>
       <section className="hero">
@@ -40,23 +37,23 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ o
       <section id="pecas">
         <div className="secao-titulo"><h2>Peças</h2></div>
         <div className="grade">
-          <Link className="card" href={`/pecas/${p.slug}`}>
-            <div className="card-foto">
-              <img src={costas.src} alt="" />
-              <img src={frente.src} alt={frente.alt} />
-              <span className="tag">DROP 01</span>
-            </div>
-            <div className="card-meta">
-              <h3>{p.nome}</h3>
-              <span><b>{preco(p)}</b> · {parcelas(p)}</span>
-            </div>
-          </Link>
-          {embreve.map(n => (
-            <div className="card vaga" key={n}>
-              <div className="card-foto" />
-              <div className="card-meta"><h3>Em breve</h3><span>—</span></div>
-            </div>
-          ))}
+          {pecas.map(p => {
+            // sem foto de capa própria, a frente já é a primeira
+            const [frente, costas] = p.fotos.length > 2 ? p.fotos.slice(1) : p.fotos
+            return (
+              <Link className="card" href={`/pecas/${p.slug}`} key={p.slug}>
+                <div className="card-foto">
+                  <img src={costas.src} alt="" />
+                  <img src={frente.src} alt={frente.alt} />
+                  <span className="tag">{p.drop.split(' — ')[0].toUpperCase()}</span>
+                </div>
+                <div className="card-meta">
+                  <h3>{p.nome}</h3>
+                  <span><b>{preco(p)}</b> · {parcelas(p)}</span>
+                </div>
+              </Link>
+            )
+          })}
         </div>
       </section>
 

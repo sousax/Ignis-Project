@@ -59,13 +59,10 @@ h1, h2, .brand, .contagem b { font-family: var(--display); font-weight: 900; tex
 .card-foto { position: relative; aspect-ratio: 3/4; overflow: hidden; background: var(--foto) }
 .card-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .5s }
 .card:hover .card-foto img + img { opacity: 0 }
-.vaga .card-foto { background: repeating-linear-gradient(135deg, #DCD9D3 0 10px, #E4E1DB 10px 20px) }
 .card-meta { display: flex; flex-direction: column; gap: 4px; font-size: 13px }
 .card-meta span { color: var(--texto-2) }
 .card-meta b { color: var(--carvao) }
 .card h3 { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase }
-.vaga h3 { color: var(--texto-2) }
-.vaga span { color: var(--fumaca) }
 
 /* Manifesto */
 .manifesto { margin-top: 96px; background: var(--carvao); color: var(--cinza); padding: 96px var(--gutter); display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 40px }
@@ -103,7 +100,8 @@ h1, h2, .brand, .contagem b { font-family: var(--display); font-weight: 900; tex
 .peca { display: grid; grid-template-columns: minmax(0, 1fr) 520px }
 .galeria { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; align-content: start }
 .galeria img { width: 100%; height: 100%; aspect-ratio: 2/3; object-fit: cover; background: var(--foto) }
-.galeria img:first-child { grid-column: span 2; aspect-ratio: 16/10 }
+/* capa larga só quando há capa (3+ fotos); frente e costas ficam lado a lado */
+.galeria img:first-child:nth-last-child(n+3) { grid-column: span 2; aspect-ratio: 16/10 }
 .info { border-left: 1px solid var(--carvao); padding: 40px 48px; display: flex; flex-direction: column; gap: 32px; position: sticky; top: 0; align-self: start }
 .trilha { font-size: 11px; letter-spacing: .12em }
 .cabeca { display: flex; flex-direction: column; gap: 14px }
