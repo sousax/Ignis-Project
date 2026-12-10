@@ -41,13 +41,13 @@ h1, h2, .brand, .contagem b { font-family: var(--display); font-weight: 900; tex
 .escuro:hover, .claro:hover, .vazado:hover, .linha button:hover, .cta:hover { background: var(--brasa); color: var(--carvao); border-color: var(--brasa) }
 
 /* Hero: foto de ponta a ponta, texto claro por cima */
-.hero { position: relative; height: max(640px, calc(100svh - 112px)); background: var(--carvao); color: var(--cinza); isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; padding: 48px var(--gutter) 0 }
-.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; z-index: -2 }
+.hero { position: relative; min-height: clamp(600px, 74svh, 760px); gap: 48px; background: var(--carvao); color: var(--cinza); isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; padding: 48px var(--gutter) 0 }
+.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right 15%; z-index: -2 }
 .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #121212f2 0%, #121212b3 35%, #12121200 65%), linear-gradient(0deg, #121212cc 0%, #12121200 25%) }
 .status { display: flex; align-items: center; gap: 10px; color: var(--cinza) }
 .status i { width: 7px; height: 7px; border-radius: 50%; background: var(--brasa) }
-.hero-texto { display: flex; flex-direction: column; gap: 24px }
-.hero h1 { font-size: clamp(88px, 13.5vw, 220px); line-height: .82 }
+.hero-texto { display: flex; flex-direction: column; gap: 36px }
+.hero h1 { font-size: clamp(88px, 11vw, 176px); line-height: .82 }
 .ponto { display: inline-block; width: .17em; height: .17em; margin-left: .04em; background: var(--brasa) }
 .hero-texto p { font-size: 18px; line-height: 1.45; color: var(--claro-2) }
 .hero .vazado { border-color: var(--cinza) }
