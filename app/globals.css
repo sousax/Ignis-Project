@@ -110,10 +110,13 @@ h1, h2, .brand, .contagem b { font-family: var(--display); font-weight: 900; tex
 
 /* Página da peça */
 .peca { display: grid; grid-template-columns: minmax(0, 1fr) 480px; max-width: 1600px; margin-inline: auto }
-.galeria { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; align-content: start }
-.galeria img { width: 100%; height: 100%; aspect-ratio: 6/5; object-fit: cover; background: var(--foto) }
-/* capa larga só quando há capa (3+ fotos); frente e costas ficam lado a lado */
-.galeria img:first-child:nth-last-child(n+3) { grid-column: span 2; aspect-ratio: 16/9 }
+.galeria { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 12px; padding: 24px var(--gutter); align-content: start; align-self: start; position: sticky; top: 0 }
+.principal { grid-column: 2; grid-row: 1; width: 100%; aspect-ratio: 4/3; object-fit: cover; background: var(--foto); animation: surge .3s both }
+.miniaturas { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; gap: 8px }
+.miniaturas button { padding: 0; border: 1px solid transparent; background: var(--foto); opacity: .55; transition: opacity .15s, border-color .15s }
+.miniaturas button:hover, .miniaturas [aria-current] { opacity: 1 }
+.miniaturas [aria-current] { border-color: var(--carvao) }
+.miniaturas img { width: 100%; aspect-ratio: 1; object-fit: cover }
 .info { border-left: 1px solid var(--carvao); padding: 40px 48px; display: flex; flex-direction: column; gap: 32px; position: sticky; top: 0; align-self: start }
 .trilha { font-size: 11px; letter-spacing: .12em }
 .cabeca { display: flex; flex-direction: column; gap: 14px }
@@ -153,6 +156,10 @@ h1, h2, .brand, .contagem b { font-family: var(--display); font-weight: 900; tex
 @media (max-width: 1000px) {
   .peca { grid-template-columns: 1fr }
   .info { position: static; border-left: 0; padding: 32px var(--gutter) 56px }
+  .galeria { position: static; grid-template-columns: 1fr; padding: 0 0 12px }
+  .principal, .miniaturas { grid-column: 1; grid-row: auto }
+  .miniaturas { flex-direction: row; padding: 0 var(--gutter); overflow-x: auto }
+  .miniaturas button { flex: 0 0 64px }
   .grade { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .lista { grid-template-columns: 1fr; gap: 28px }
 }
@@ -218,5 +225,6 @@ h1, h2, .brand, .contagem b { font-family: var(--display); font-weight: 900; tex
 }
 @media (prefers-reduced-motion: reduce) {
   .aviso i { animation: none }
-  .card-foto img, .sizes label, .button { transition: none }
+  .card-foto img, .sizes label, .button, .miniaturas button { transition: none }
+  .principal { animation: none }
 }

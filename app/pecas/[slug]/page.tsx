@@ -4,6 +4,7 @@ import { notFound, redirect } from 'next/navigation'
 import { abreEm, noAr, parcelas, preco } from '@/pecas'
 import { email, gravar } from '@/db'
 import { ContagemCurta } from '../../contagem'
+import { Galeria } from './galeria'
 
 async function queroEssa(slug: string, form: FormData) {
   'use server'
@@ -40,9 +41,7 @@ export default async function PaginaDaPeca(props: Props) {
   const erros: Record<string, string> = { email: 'Esse e-mail não parece certo. Confere e manda de novo.', tamanho: 'Escolhe um tamanho.' }
   return (
     <main className="peca">
-      <div className="galeria">
-        {p.fotos.map(f => <img key={f.src} src={f.src} alt={f.alt} />)}
-      </div>
+      <Galeria fotos={p.fotos} />
       <form className="info" id="quero" action={queroEssa.bind(null, p.slug)}>
         <nav className="mono trilha" aria-label="Você está em"><Link href="/">INÍCIO</Link> / {p.drop.split(' — ')[0].toUpperCase()} / {p.nome.toUpperCase()}</nav>
         <div className="cabeca">
