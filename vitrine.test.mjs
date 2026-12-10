@@ -93,8 +93,12 @@ test('quero essa grava e-mail normalizado, peça e tamanho com merge e confirma'
   const destino = new URL(r.headers.get('location'), base)
   assert.equal(destino.pathname, peca)
   const html = await (await fetch(destino)).text()
-  assert.match(html, /Anotado\. A gente avisa quando sair\./)
-  assert.match(html.replace(/<[^>]*>/g, ''), /Tamanho GG\./)
+  assert.match(html, /role="status"[^>]*>.*Anotado/s)
+  assert.match(html.replace(/<[^>]*>/g, ''), /Tamanho GG\. A gente avisa quando sair\./)
+  // trocar o tamanho volta ao formulário com o tamanho já marcado
+  assert.match(html, /href="\?tam=GG#quero"/)
+  const troca = await (await fetch(base + peca + '?tam=GG')).text()
+  assert.match(troca, /value="GG" checked=""|checked="" [^>]*value="GG"/)
 })
 
 test('quero essa repetido com outro tamanho grava o novo tamanho com merge', async () => {
@@ -112,7 +116,7 @@ test('quero essa não confirma se o Supabase falha', async () => {
   const r = await queroEssa({ tamanho: 'M', email: 'teste@ignis.test' })
   assert.equal(recebidas.length, 1)
   assert.equal(r.headers.get('location'), null)
-  assert.doesNotMatch(await r.text(), /Anotado\./)
+  assert.doesNotMatch(await r.text(), /Anotado/)
 })
 
 for (const [caso, campos, erro, mensagem] of [
@@ -126,7 +130,7 @@ for (const [caso, campos, erro, mensagem] of [
   assert.equal(destino.searchParams.get('erro'), erro)
   const html = await (await fetch(destino)).text()
   assert.match(html, mensagem)
-  assert.doesNotMatch(html, /Anotado\./)
+  assert.doesNotMatch(html, /Anotado/)
 })
 
 test('home mostra os textos finais', async () => {

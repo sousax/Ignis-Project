@@ -149,7 +149,10 @@ h1, h2, .brand, .contagem b { font-family: var(--display); font-weight: 900; tex
 .acordeao summary::after { content: "+"; font: 18px var(--mono) }
 .acordeao [open] summary::after { content: "−" }
 .acordeao p { padding-bottom: 20px; font-size: 15px; line-height: 1.55; color: var(--fuligem) }
-.feito { position: relative; padding-top: 14px; font-weight: 600; animation: surge .5s both }
+.feito { position: relative; display: flex; flex-direction: column; gap: 10px; padding-top: 20px; font-weight: 600; animation: surge .5s both }
+.feito-titulo { font: 900 clamp(44px, 4.4vw, 64px)/.88 var(--display); text-transform: uppercase }
+.feito-acoes { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 6px; font-size: 14px }
+.feito-acoes a { text-decoration: underline; text-decoration-color: var(--brasa); text-underline-offset: 4px }
 .feito::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: var(--brasa); transform-origin: left; animation: risca .6s cubic-bezier(.16, 1, .3, 1) both }
 @keyframes surge { from { opacity: 0 } }
 @keyframes risca { from { transform: scaleX(0) } }
@@ -203,6 +206,7 @@ h1, h2, .brand, .contagem b { font-family: var(--display); font-weight: 900; tex
   .mascara > span { animation: sobe .9s cubic-bezier(.16, 1, .3, 1) .3s both }
   .mascara:nth-of-type(2) > span { animation-delay: .42s }
   .ponto { animation: brasa 1.4s cubic-bezier(.16, 1, .3, 1) 1.05s both }
+  .feito .ponto { animation-delay: .35s }
   .status, .hero-texto p, .acoes, .hero-rodape { animation: chega .8s cubic-bezier(.16, 1, .3, 1) both }
   .status { animation-delay: .15s }
   .hero-texto p { animation-delay: .8s }

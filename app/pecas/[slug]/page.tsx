@@ -54,13 +54,17 @@ export default async function PaginaDaPeca(props: Props) {
           <span className="amostra" style={{ background: p.cor }} />
         </div>
         {ok ? <div role="status" className="feito">
-          <p>Anotado. A gente avisa quando sair.</p>
-          {tam && p.tamanhos.includes(tam) && <p>Tamanho {tam}.</p>}
+          <p className="feito-titulo">Anotado<span className="ponto" aria-hidden /></p>
+          <p>{tam && p.tamanhos.includes(tam) && `Tamanho ${tam}. `}A gente avisa quando sair.</p>
+          <div className="feito-acoes">
+            <Link href={`?tam=${tam ?? ''}#quero`}>Trocar o tamanho</Link>
+            <a href="https://instagram.com/igniswear.br">Segue @igniswear.br →</a>
+          </div>
         </div> : <>
           <fieldset className="sizes">
             <legend className="mono">TAMANHO</legend>
             {p.tamanhos.map(t => (
-              <label key={t}><input type="radio" name="tamanho" value={t} required />{t}</label>
+              <label key={t}><input type="radio" name="tamanho" value={t} defaultChecked={t === tam} required />{t}</label>
             ))}
           </fieldset>
           <div className="bloco">
