@@ -124,9 +124,8 @@ h1, h2, .brand, .contagem b { font-family: var(--display); font-weight: 900; tex
 .cabeca { display: flex; flex-direction: column; gap: 14px }
 .cabeca .tag { position: static; align-self: flex-start }
 .info h1 { font-size: clamp(56px, 5.3vw, 76px); line-height: .92 }
-.precos { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap }
 .preco { font-size: 24px; font-weight: 600 }
-.precos span { font-size: 14px; color: var(--texto-2) }
+.garantia { font-size: 14px; font-weight: 600 }
 .bloco { display: flex; flex-direction: column; gap: 12px }
 .bloco:has(.amostra) { padding-top: 24px; border-top: 1px solid var(--foto) }
 .bloco .mono { font-size: 11px; letter-spacing: .12em }

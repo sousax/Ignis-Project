@@ -80,7 +80,6 @@ export const noAr = pecas.filter(p => !p.emBreve)
 
 const real = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 export const preco = (p: Peca) => real(p.preco)
-export const parcelas = (p: Peca) => `ou 3x de ${real(p.preco / 3)} sem juros`
 
 // Quando o drop abre: alimenta as contagens regressivas.
 export const abreEm = '2026-12-19T20:00:00-03:00'

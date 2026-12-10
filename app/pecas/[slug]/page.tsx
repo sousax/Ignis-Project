@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
-import { abreEm, noAr, parcelas, preco } from '@/pecas'
+import { abreEm, noAr, preco } from '@/pecas'
 import { email, gravar } from '@/db'
 import { ContagemCurta } from '../../contagem'
 import { Galeria } from './galeria'
@@ -47,7 +47,7 @@ export default async function PaginaDaPeca(props: Props) {
         <div className="cabeca">
           <span className="tag">AINDA NÃO ESTÁ À VENDA</span>
           <h1>{p.nome}</h1>
-          <div className="precos"><p className="preco">{preco(p)}</p><span>{parcelas(p)}</span></div>
+          <p className="preco">{preco(p)}</p>
         </div>
         <div className="bloco">
           <span className="mono">COLORWAY — {p.drop.split(' — ')[1].toUpperCase()}</span>
@@ -67,6 +67,7 @@ export default async function PaginaDaPeca(props: Props) {
             <input name="email" type="email" required placeholder="seu e-mail" aria-label="seu e-mail" />
             {erro && erros[erro] && <p role="alert" className="erro">{erros[erro]}</p>}
             <button className="cta">quero essa</button>
+            <p className="garantia">Nada é cobrado. A gente só avisa quando sair.</p>
             <div className="mono abre"><span>ABRE EM</span><ContagemCurta alvo={abreEm} /></div>
           </div>
         </>}
@@ -77,7 +78,7 @@ export default async function PaginaDaPeca(props: Props) {
           </details>
           <details name="info">
             <summary>Como funciona</summary>
-            <p>Ainda não está à venda. Nada é cobrado: a gente só avisa quando sair. Mandar de novo troca o tamanho.</p>
+            <p>Ainda não está à venda. Você escolhe o tamanho, deixa o e-mail e a gente avisa quando sair. Mandar de novo troca o tamanho.</p>
           </details>
         </div>
       </form>
