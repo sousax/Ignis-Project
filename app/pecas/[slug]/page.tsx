@@ -12,9 +12,10 @@ async function queroEssa(slug: string, form: FormData) {
   const e = email(form.get('email'))
   const tamanho = String(form.get('tamanho'))
   if (!p) return
-  // sem JS no cliente: o erro volta pela URL e o e-mail digitado se perde
-  const erro = !e ? 'email' : !p.tamanhos.includes(tamanho) ? 'tamanho' : null
-  if (erro) redirect(`/pecas/${slug}?erro=${erro}#quero`)
+  // sem JS no cliente: o erro volta pela URL com o tamanho marcado; o e-mail se perde, por isso o pattern no campo
+  const ok = p.tamanhos.includes(tamanho)
+  const erro = !e ? 'email' : !ok ? 'tamanho' : null
+  if (erro) redirect(`/pecas/${slug}?erro=${erro}${ok ? `&tam=${tamanho}` : ''}#quero`)
   // um interesse por e-mail e peça: repetir troca o tamanho
   await gravar('ignis_interests', { email: e, piece_slug: slug, size: tamanho }, 'email,piece_slug', 'merge')
   redirect(`/pecas/${slug}?ok=1&tam=${tamanho}#quero`)
@@ -68,7 +69,7 @@ export default async function PaginaDaPeca(props: Props) {
             ))}
           </fieldset>
           <div className="bloco">
-            <input name="email" type="email" required placeholder="seu e-mail" aria-label="seu e-mail" />
+            <input name="email" type="email" required pattern="[^\s@]+@[^\s@]+\.[^\s@]+" maxLength={254} placeholder="seu e-mail" aria-label="seu e-mail" />
             {erro && erros[erro] && <p role="alert" className="erro">{erros[erro]}</p>}
             <button className="cta">quero essa</button>
             <p className="garantia">Nada é cobrado. A gente só avisa quando sair.</p>

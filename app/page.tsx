@@ -83,7 +83,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ o
         <Contagem alvo={abreEm} />
         {ok ? <p role="status" className="confirmado"><i />Você está na lista. A gente avisa quando abrir.</p> : (
           <form className="linha" action={entrarNaLista}>
-            <input name="email" type="email" required placeholder="seu e-mail" aria-label="seu e-mail" />
+            <input name="email" type="email" required pattern="[^\s@]+@[^\s@]+\.[^\s@]+" maxLength={254} placeholder="seu e-mail" aria-label="seu e-mail" />
             <button>me avisa</button>
             {erro && <p role="alert" className="erro">Esse e-mail não parece certo. Confere e manda de novo.</p>}
           </form>

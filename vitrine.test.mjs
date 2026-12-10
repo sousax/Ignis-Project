@@ -155,6 +155,14 @@ test('página da peça mostra os textos finais', async () => {
   assert.doesNotMatch(html, /fictício/i)
 })
 
+test('erro de e-mail volta com o tamanho escolhido marcado', async () => {
+  const r = await queroEssa({ tamanho: 'G', email: 'nao-e-email' })
+  const destino = new URL(r.headers.get('location'), base)
+  assert.equal(destino.searchParams.get('tam'), 'G')
+  const html = await (await fetch(destino)).text()
+  assert.match(html, /value="G" checked=""|checked="" [^>]*value="G"/)
+})
+
 test('peça inexistente dá 404', async () => {
   assert.equal((await fetch(base + '/pecas/nao-existe')).status, 404)
 })
