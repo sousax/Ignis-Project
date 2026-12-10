@@ -64,9 +64,11 @@ h1, h2, .brand, .contagem b { font-family: var(--display); font-weight: 900; tex
 .grade { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 0 var(--gutter) }
 .card { display: flex; flex-direction: column; gap: 12px }
 .card:hover { color: inherit }
-.card-foto { position: relative; aspect-ratio: 3/4; overflow: hidden; background: var(--foto) }
-.card-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .5s }
+/* fundo igual ao das fotos de produto, que ficam inteiras e menores dentro do quadro */
+.card-foto { position: relative; aspect-ratio: 1; overflow: hidden; background: #EDE8E4 }
+.card-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 10%; transition: opacity .5s }
 .card:hover .card-foto img + img { opacity: 0 }
+.embreve .card-foto { background: #F2F2F2 }
 .embreve .card-foto img { filter: blur(12px) saturate(.8); scale: 1.15 }
 .embreve h3, .embreve span { color: var(--texto-2) }
 .card-meta { display: flex; flex-direction: column; gap: 4px; font-size: 13px }
