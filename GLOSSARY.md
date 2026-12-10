@@ -21,5 +21,5 @@ Registro de "quero essa" numa peça específica, com e-mail e tamanho; é o sina
 _Avoid_: Pedido, reserva, wishlist
 
 **Drop**:
-Nome de um lançamento (ex.: "Drop 01 — Cinza/Preto"); é só um rótulo, não agrupa nem organiza peças.
+Nome de um lançamento (ex.: "Drop Flame — Cinza/Preto"); é só um rótulo, não agrupa nem organiza peças.
 _Avoid_: Coleção, linha
