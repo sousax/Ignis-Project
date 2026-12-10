@@ -23,7 +23,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ o
         <img src={capa.src} alt={capa.alt} />
         <span className="mono status"><i />{p.drop.toUpperCase()}</span>
         <div className="hero-texto">
-          <h1>Vista<br /> o fogo<span className="ponto" aria-hidden /></h1>
+          <h1><span className="mascara"><span>Vista</span></span><br /> <span className="mascara"><span>o fogo<span className="ponto" aria-hidden /></span></span></h1>
           <p>Poucas peças, nenhuma repetida.</p>
           <div className="acoes">
             <Link className="button claro" href="#pecas">ver peças →</Link>
